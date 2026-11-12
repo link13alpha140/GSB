@@ -26,7 +26,10 @@ session_start();
 $pdo = PdoGsb::getPdoGsb();
 $estConnecte = Utilitaires::estConnecte();
 
-require PATH_VIEWS . 'v_entete.php';
+//require PATH_VIEWS . 'v_entete.php';
+
+//estConnecteC
+
 
 $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
@@ -42,6 +45,9 @@ switch ($uc) {
         break;
     case 'accueil':
         include PATH_CTRLS . 'c_accueil.php';
+        break;
+    case 'accueilC':
+        include PATH_CTRLS . 'c_accueilC.php';
         break;
     case 'gererFrais':
         include PATH_CTRLS . 'c_gererFrais.php';

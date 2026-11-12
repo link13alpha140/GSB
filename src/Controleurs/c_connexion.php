@@ -38,8 +38,14 @@ switch ($action) {
             $id = $visiteur['id'];
             $nom = $visiteur['nom'];
             $prenom = $visiteur['prenom'];
+            $role = $visiteur['role'];
             Utilitaires::connecter($id, $nom, $prenom);
-            header('Location: index.php');
+            if($role == "visiteur") {
+                header('Location: index.php?uc=accueil');
+            } else {
+                header('Location: index.php?uc=accueilC');
+            }
+            break;
         }
         break;
     default:
