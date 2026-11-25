@@ -26,7 +26,22 @@ abstract class Utilitaires
      */
     public static function estConnecte(): bool
     {
-        return isset($_SESSION['idVisiteur']);
+        return isset($_SESSION['id']) && isset($_SESSION['codeA2f']);
+    }
+
+    /**
+     * Teste si un quelconque comptable est connecté
+     *
+     * @return vrai ou faux
+     */
+    public static function estConnecteC(): bool
+    {
+        return isset($_SESSION['idComptable']) && isset($_SESSION['codeA2f']);
+    }
+
+    public static function connecterA2f($code)
+    {
+        $_SESSION['codeA2f'] = $code;
     }
 
     /**
@@ -38,11 +53,12 @@ abstract class Utilitaires
      *
      * @return null
      */
-    public static function connecter($idVisiteur, $nom, $prenom): void
+    public static function connecter($idVisiteur, $nom, $prenom, $role): void
     {
-        $_SESSION['idVisiteur'] = $idVisiteur;
+        $_SESSION['id'] = $idVisiteur;
         $_SESSION['nom'] = $nom;
         $_SESSION['prenom'] = $prenom;
+        $_SESSION['role'] = $role;
     }
 
     /**

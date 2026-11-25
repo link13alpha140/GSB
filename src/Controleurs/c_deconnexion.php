@@ -26,6 +26,7 @@ switch ($action) {
     case 'demandeDeconnexion':
         if (Utilitaires::estConnecte()) {
             Utilitaires::deconnecter();
+            require PATH_VIEWS . 'v_entete.php';
             include PATH_VIEWS . 'v_deconnexion.php';
         } else {
             Utilitaires::ajouterErreur("Vous n'êtes pas connecté");

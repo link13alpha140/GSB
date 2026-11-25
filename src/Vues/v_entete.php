@@ -83,3 +83,19 @@
                         </div>
                     </div>
                 </div>
+            <?php
+            if ($estConnecte) {
+                ?>
+
+            <?php
+            } else {
+                ?>
+                <h1>
+                    <img src="./images/logo.jpg"
+                    class="img-fluid mx-auto d-block"
+                    alt="Laboratoire Galaxy-Swiss Bourdin"
+                    title="Laboratoire Galaxy-Swiss Bourdin">
+                </h1>
+                <?php
+            }
+            

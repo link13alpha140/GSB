@@ -25,17 +25,21 @@ session_start();
 
 $pdo = PdoGsb::getPdoGsb();
 $estConnecte = Utilitaires::estConnecte();
+$estConnecteC = Utilitaires::estConnecteC();
 
-//require PATH_VIEWS . 'v_entete.php';
-
-//estConnecteC
 
 
 $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
 if ($uc && !$estConnecte) {
+    require PATH_VIEWS . 'v_entete.php';
     $uc = 'connexion';
+} elseif (empty($uc) && $estConnecte) {
+    require PATH_VIEWS . 'v_entete.php'; 
+} elseif ($estConnecteC) {
+    require PATH_VIEWS . 'v_enteteC.php';
 } elseif (empty($uc)) {
+    require PATH_VIEWS . 'v_entete.php';
     $uc = 'accueil';
 }
 

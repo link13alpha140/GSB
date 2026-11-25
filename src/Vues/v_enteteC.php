@@ -44,7 +44,7 @@
                 <hr>
                 <ul class="nav nav-pills flex-column mb-auto">
                     <li class="nav-item">
-                        <a href="index.php?uc=accueilC" class="nav-link <?php if (!$uc || $uc == 'accueil') { ?>active<?php } else { ?>link-body-emphasis<?php } ?>" aria-current="page">
+                        <a href="index.php?uc=accueilC" class="nav-link <?php if (!$uc || $uc == 'accueilC') { ?>active<?php } else { ?>link-body-emphasis<?php } ?>" aria-current="page">
                             <span class="bi bi-house me-2"></span>
                             Accueil
                         </a>
