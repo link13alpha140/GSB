@@ -136,6 +136,17 @@ class PdoGsb
         $requetePrepare->execute();
     }
 
+    public function setCodeA2fC($id, $code) {
+        $requetePrepare = $this->connexion->prepare(
+            'UPDATE comptable '
+          . 'SET codea2f = :unCode '
+          . 'WHERE comptable.id = :unIdVisiteur '
+        );
+        $requetePrepare->bindParam(':unCode', $code, PDO::PARAM_STR);
+        $requetePrepare->bindParam(':unIdVisiteur', $id, PDO::PARAM_STR);
+        $requetePrepare->execute();
+    }
+
     public function getCodeVisiteur($id) {
         $requetePrepare = $this->connexion->prepare(
             'SELECT visiteur.codea2f AS codeA2f '

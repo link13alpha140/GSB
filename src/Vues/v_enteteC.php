@@ -26,7 +26,7 @@
         <meta name="description" content="">
         <meta name="author" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link href="./styles/bootstrap/bootstrap.css" rel="stylesheet">
+        <link href="./styles/bootstrap/bootstrapC.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
         <link href="./styles/style.css" rel="stylesheet">
     </head>
@@ -34,7 +34,7 @@
         <div class="d-flex">
             <?php
             $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-            if ($estConnecte) {
+            if ($estConnecteC) {
                 ?>
             <div class="d-flex flex-column flex-shrink-0 p-3 bg-body-tertiary border-end min-vh-100" style="width: 280px;">
                 <a href="index.php" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
@@ -50,13 +50,13 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="index.php?uc=gererFrais&action=saisirFrais" class="nav-link <?php if ($uc == 'gererFrais') { ?>active<?php } else { ?>link-body-emphasis<?php } ?>">
+                        <a href="index.php?uc=suivreFrais&action=saisirFrais" class="nav-link <?php if ($uc == 'gererFrais') { ?>active<?php } else { ?>link-body-emphasis<?php } ?>">
                             <span class="bi bi-pencil-fill me-2"></span>
                             Voir les fiches
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="index.php?uc=etatFrais&action=selectionnerMois" class="nav-link <?php if ($uc == 'etatFrais') { ?>active<?php } else { ?>link-body-emphasis<?php } ?>">
+                        <a href="index.php?uc=validationFrais&action=selectionnerMois" class="nav-link <?php if ($uc == 'etatFrais') { ?>active<?php } else { ?>link-body-emphasis<?php } ?>">
                             <span class="bi bi-card-list me-2"></span>
                             Suivre paiement fiche
                         </a>
@@ -69,7 +69,7 @@
                         <strong><?= $_SESSION['prenom'] . ' ' . $_SESSION['nom'] ?></strong>
                     </a>
                     <ul class="dropdown-menu text-small shadow">
-                        <li><a class="dropdown-item" href="index.php?uc=deconnexion&action=demandeDeconnexion">Déconnexion</a></li>
+                        <li><a class="dropdown-item" href="index.php?uc=deconnexionC&action=demandeDeconnexion">Déconnexion</a></li>
                     </ul>
                 </div>
             </div>

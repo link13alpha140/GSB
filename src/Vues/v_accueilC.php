@@ -37,11 +37,11 @@
                         <a href="index.php?uc=gererFrais&action=saisirFrais"
                            class="btn btn-success btn-lg" role="button">
                             <span class="bi bi-pencil-fill"></span>
-                            <br>Renseigner la fiche de frais</a>
+                            <br>Voir les fiches de frais</a>
                         <a href="index.php?uc=etatFrais&action=selectionnerMois"
                            class="btn btn-primary btn-lg" role="button">
                             <span class="bi bi-card-list"></span>
-                            <br>Afficher mes fiches de frais</a>
+                            <br>Suivre paiement fiches de frais</a>
                     </div>
                 </div>
             </div>

@@ -23,6 +23,7 @@ require '../config/define.php';
 
 session_start();
 
+
 $pdo = PdoGsb::getPdoGsb();
 $estConnecte = Utilitaires::estConnecte();
 $estConnecteC = Utilitaires::estConnecteC();
@@ -31,16 +32,22 @@ $estConnecteC = Utilitaires::estConnecteC();
 
 $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
-if ($uc && !$estConnecte) {
+
+if ((empty($uc)) && (!$estConnecte && !$estConnecteC)) {
     require PATH_VIEWS . 'v_entete.php';
     $uc = 'connexion';
-} elseif (empty($uc) && $estConnecte) {
-    require PATH_VIEWS . 'v_entete.php'; 
-} elseif ($estConnecteC) {
-    require PATH_VIEWS . 'v_enteteC.php';
-} elseif (empty($uc)) {
+} elseif ($uc && (!$estConnecte && !$estConnecteC)) {
+    $uc = 'connexion';
+} elseif ((empty($uc)) && $estConnecte ) {
     require PATH_VIEWS . 'v_entete.php';
     $uc = 'accueil';
+} elseif ((empty($uc)) && $estConnecteC ) {
+    require PATH_VIEWS . 'v_enteteC.php';
+    $uc = 'accueilC';
+} elseif ($uc && ($estConnecte && !$estConnecteC)) {
+    require PATH_VIEWS . 'v_entete.php';
+} elseif ($uc && ($estConnecteC && !$estConnecte)) {
+    require PATH_VIEWS . 'v_enteteC.php';
 }
 
 switch ($uc) {
@@ -59,8 +66,17 @@ switch ($uc) {
     case 'etatFrais':
         include PATH_CTRLS . 'c_etatFrais.php';
         break;
+    case 'validationFrais':
+        include PATH_CTRLS . 'c_validationFrais.php';
+        break;
+    case 'suivreFrais':
+        include PATH_CTRLS . 'c_suivreFrais.php';
+        break;
     case 'deconnexion':
         include PATH_CTRLS . 'c_deconnexion.php';
+        break;
+    case 'deconnexionC':
+        include PATH_CTRLS . 'c_deconnexionC.php';
         break;
     default:
         Utilitaires::ajouterErreur('Page non trouvée, veuillez vérifier votre lien...');

@@ -15,7 +15,7 @@
  * @link      http://www.reseaucerta.org Contexte « Laboratoire GSB »
  */
 
-if ($estConnecte) {
+if ($estConnecteC) {
     include_once PATH_VIEWS . 'v_enteteC.php';
 	include PATH_VIEWS . 'v_accueilC.php';
 } else {

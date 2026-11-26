@@ -1,3 +1,10 @@
+<IfModule php_module>
+    php_value xdebug.client_host 127.0.0.1
+    php_value xdebug.client_port 9090
+    php_value xdebug.start_with_request yes
+</IfModule>
+
+
 RewriteEngine on
 
 RewriteCond %{REQUEST_FILENAME} !-f

@@ -39,25 +39,45 @@ switch ($action) {
             $nom = $visiteur['nom'];
             $prenom = $visiteur['prenom'];
             $role = $visiteur['role'];
-            Utilitaires::connecter($id, $nom, $prenom, $role);
+            if ($role == "visiteur") {
+                Utilitaires::connecter($id, $nom, $prenom, $role);
+                include PATH_VIEWS . 'v_entete.php';
+            } else {
+                Utilitaires::connecterC($id, $nom, $prenom, $role);
+                include PATH_VIEWS . 'v_enteteC.php';
+            }
             $email = $visiteur['email'];
             $code = rand(1000, 9999);
-            $pdo->setCodeA2f($id,$code);
+            if ($role == "visiteur") {
+                $pdo->setCodeA2f($id,$code);
+            }
+            else {
+                $pdo->setCodeA2fC($id,$code);
+            }
+            
             mail($email, '[GSB-AppliFrais] Code de vérification', "Code : $code");
+            
             include PATH_VIEWS . 'v_code2facteurs.php';
         }
         break;
     case 'valideA2fConnexion':
         $code = filter_input(INPUT_POST, 'code', FILTER_SANITIZE_NUMBER_INT);
-        if ($pdo->getCodeVisiteur($_SESSION['id']) !== $code) {
-            Utilitaires::ajouterErreur('Code de vérification incorrect');
-            include PATH_VIEWS . 'v_erreurs.php';
-            include PATH_VIEWS . 'v_code2facteurs.php';
-        } else {
-            Utilitaires::connecterA2f($code);
-            if($_SESSION['role'] == "visiteur") {
-                header('Location: index.php?uc=accueil');
+        if ($_SESSION['role'] == "visiteur") {
+            if ($pdo->getCodeVisiteur($_SESSION['idV'])  !== $code) {
+                Utilitaires::ajouterErreur('Code de vérification incorrect');
+                include PATH_VIEWS . 'v_erreurs.php';
+                include PATH_VIEWS . 'v_code2facteurs.php';
             } else {
+                Utilitaires::connecterA2f($code);
+                header('Location: index.php?uc=accueil');
+            }
+        } else {
+            if ($pdo->getCodeVisiteur($_SESSION['idC'])  !== $code) {
+                Utilitaires::ajouterErreur('Code de vérification incorrect');
+                include PATH_VIEWS . 'v_erreurs.php';
+                include PATH_VIEWS . 'v_code2facteurs.php';
+            } else {
+                Utilitaires::connecterA2f($code);
                 header('Location: index.php?uc=accueilC');
             }
         }
