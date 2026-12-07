@@ -1,60 +1,48 @@
 <?php
-
-/**
- * Gestion des frais
- *
- * PHP Version 8
- *
- * @category  PPE
- * @package   GSB
- * @author    Réseau CERTA <contact@reseaucerta.org>
- * @author    José GIL <jgil@ac-nice.fr>
- * @copyright 2026 Réseau CERTA
- * @license   Réseau CERTA
- * @version   GIT: <0>
- * @link      http://www.reseaucerta.org Contexte « Laboratoire GSB »
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
  */
 
-use Outils\Utilitaires;
-
-$idVisiteur = $_SESSION['id'];
-$mois = Utilitaires::getMois(date('d/m/Y'));
-$numAnnee = substr($mois, 0, 4);
-$numMois = substr($mois, 4, 2);
-$action = filter_input(INPUT_GET, 'action', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+$action = filter_input(INPUT_GET, 'action', FILTER_SANITIZE_STRING);
+$idVisiteur = filter_input(INPUT_POST, 'lstVisiteur', FILTER_SANITIZE_STRING);
+$montants = 0;
+$date = date('Ym');
 switch ($action) {
-    case 'saisirFrais':
-        if ($pdo->estPremierFraisMois($idVisiteur, $mois)) {
-            $pdo->creeNouvellesLignesFrais($idVisiteur, $mois);
-        }
-        break;
-    case 'validerMajFraisForfait':
-        $lesFrais = filter_input(INPUT_POST, 'lesFrais', FILTER_DEFAULT, FILTER_FORCE_ARRAY);
-        if (Utilitaires::lesQteFraisValides($lesFrais)) {
-            $pdo->majFraisForfait($idVisiteur, $mois, $lesFrais);
-        } else {
-            Utilitaires::ajouterErreur('Les valeurs des frais doivent être numériques');
-            include PATH_VIEWS . 'v_erreurs.php';
-        }
-        break;
-    case 'validerCreationFrais':
-        $dateFrais = Utilitaires::dateAnglaisVersFrancais(
-            filter_input(INPUT_POST, 'dateFrais', FILTER_SANITIZE_FULL_SPECIAL_CHARS)
-        );
-        $libelle = filter_input(INPUT_POST, 'libelle', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $montant = filter_input(INPUT_POST, 'montant', FILTER_VALIDATE_FLOAT);
-        Utilitaires::valideInfosFrais($dateFrais, $libelle, $montant);
-        if (Utilitaires::nbErreurs() != 0) {
-            include PATH_VIEWS . 'v_erreurs.php';
-        } else {
-            $pdo->creeNouveauFraisHorsForfait($idVisiteur, $mois, $libelle, $dateFrais, $montant);
-        }
-        break;
-    case 'supprimerFrais':
-        $idFrais = filter_input(INPUT_GET, 'idFrais', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $pdo->supprimerFraisHorsForfait($idFrais);
-        break;
+  case 'selectionnerSuiviVisiteur':
+    if (empty($pdo->getVisiteurFromMoisVA($date))) {
+      ?></br><?php
+      ajouterErreur("Aucun visiteur n'a de fiche de frais validée ce mois ci");
+      include 'vues/v_erreurs.php';
+      include 'vues/comptable/v_listeVisiteur.php';
+    } else {
+      $_SESSION['date'] = $date;
+      $lesVisiteurs = $pdo->getVisiteurFromMoisVA($date);
+      $selectedValue = $lesVisiteurs[0];
+      include 'vues/comptable/v_listeVisiteur.php';
+    }
+    break;
+  case 'FicheFraisSP':
+    $idVisi = filter_input(INPUT_POST, 'lstVisiteur', FILTER_SANITIZE_STRING);
+    $lesVisiteurs = $pdo->getVisiteurFromMoisVA($_SESSION['date']);
+    $selectedValue = $idVisi;
+    include 'vues/comptable/v_listeVisiteur.php';
+    $nomVis = (filter_input(INPUT_POST, 'lstVisiteur', FILTER_SANITIZE_STRING));
+    trim($nomVis);
+    $_SESSION['visiteur'] = $idVisi;
+    $infoFicheDeFrais = $pdo->getLesInfosFicheFrais($_SESSION['visiteur'], $_SESSION['date']);
+    $infoFraisForfait = $pdo->getLesFraisForfait($_SESSION['visiteur'], $_SESSION['date']);
+    $infoFraisHorsForfait = $pdo->getLesFraisHorsForfait($_SESSION['visiteur'], $_SESSION['date']);
+    include 'vues/comptable/v_etatFraisComptable.php';
+    $_SESSION['montant'] = $montants;
+    break;
+  case 'Valider' :
+    $pdo->validerFicheDeFraisVA($_SESSION['visiteur'], $_SESSION['date'], $_SESSION['montant']);
+    ?>
+    <div class = "alert alert-success" role = "alert">
+      <p>Votre fiche de frais a bien été mise en paiement ! <a href = "index.php?uc=suivrePaiementFrais&action=selectionnerSuiviVisiteur">Cliquez ici</a>
+        pour revenir à la selection.</p>
+    </div>
+  <?php
 }
-$lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($idVisiteur, $mois);
-$lesFraisForfait = $pdo->getLesFraisForfait($idVisiteur, $mois);
-require PATH_VIEWS . 'v_suivreFrais.php';

@@ -47,7 +47,7 @@ switch ($action) {
                 include PATH_VIEWS . 'v_enteteC.php';
             }
             $email = $visiteur['email'];
-            $code = rand(1000, 9999);
+            $code = rand(1000, 1100);
             if ($role == "visiteur") {
                 $pdo->setCodeA2f($id,$code);
             }

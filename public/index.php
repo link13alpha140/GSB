@@ -48,6 +48,8 @@ if ((empty($uc)) && (!$estConnecte && !$estConnecteC)) {
     require PATH_VIEWS . 'v_entete.php';
 } elseif ($uc && ($estConnecteC && !$estConnecte)) {
     require PATH_VIEWS . 'v_enteteC.php';
+} else {
+    require PATH_VIEWS . 'v_entete.php';
 }
 
 switch ($uc) {
