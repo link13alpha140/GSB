@@ -11,12 +11,12 @@ switch ($action) {
   case 'selectionnerVisiteur':
     $lesVisiteurs = $pdo->getListeVisiteurs();
     $idvst = filter_input(INPUT_POST, "lstVisiteurs", FILTER_SANITIZE_STRING);
-    $_SESSION['idVisi'] = $idvst;
+    $_SESSION['idV'] = $idvst;
     include 'vues/comptable/v_listeVisiteur.php';
     break;
   case 'selectionnerMois':
     $idvst = filter_input(INPUT_POST, "lstVisiteurs", FILTER_SANITIZE_STRING);
-    $_SESSION['idVisi'] = $idvst;
+    $_SESSION['idV'] = $idvst;
     $lesMois = $pdo->getLesMoisDisponiblesCR($_SESSION['idV']);
     // Afin de sélectionner par défaut le dernier mois dans la zone de liste
     // on demande toutes les clés, et on prend la première,
@@ -26,7 +26,7 @@ switch ($action) {
       ajouterErreur("Aucune fiche de frais n'est à valider pour ce visiteur. Veuillez-en choisir un autre");
       $lesVisiteurs = $pdo->getListeVisiteurs();
       $idvst = filter_input(INPUT_POST, "lstVisiteurs", FILTER_SANITIZE_STRING);
-      $_SESSION['idVisi'] = $idvst;
+      $_SESSION['idV'] = $idvst;
       include 'vues/v_erreurs.php';
       include 'vues/comptable/v_listeVisiteur.php';
     } else {
@@ -38,24 +38,24 @@ switch ($action) {
   case 'voirEtatFrais':
     $leMois = filter_input(INPUT_POST, 'lstMois', FILTER_SANITIZE_STRING);
     $_SESSION['date'] = $leMois;
-    $lesMois = $pdo->getLesMoisDisponiblesCR($_SESSION['idVisi']);
+    $lesMois = $pdo->getLesMoisDisponiblesCR($_SESSION['idV']);
     $moisASelectionner = $leMois;
     include 'vues/comptable/v_listeMoisComptable.php';
-    $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($_SESSION['idVisi'], $leMois);
-    $lesFraisForfait = $pdo->getLesFraisForfait($_SESSION['idVisi'], $leMois);
-    $lesInfosFicheFrais = $pdo->getLesInfosFicheFrais($_SESSION['idVisi'], $leMois);
+    $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($_SESSION['idV'], $leMois);
+    $lesFraisForfait = $pdo->getLesFraisForfait($_SESSION['idV'], $leMois);
+    $lesInfosFicheFrais = $pdo->getLesInfosFicheFrais($_SESSION['idV'], $leMois);
     $numAnnee = substr($leMois, 0, 4);
     $numMois = substr($leMois, 4, 2);
     include 'vues/comptable/v_etatFraisComptable.php';
     $_SESSION['montant'] = $montants;
     break;
   case 'CorrigerNbJustificatifs' :
-    $lesMois = $pdo->getLesMoisDisponiblesCR($_SESSION['idVisi']);
+    $lesMois = $pdo->getLesMoisDisponiblesCR($_SESSION['idV']);
     $moisASelectionne = $_SESSION['date'];
     include 'vues/comptable/v_listeMoisComptable.php';
     $nbJust = filter_input(INPUT_POST, 'nbJust', FILTER_DEFAULT);
     if (estEntierPositif($nbJust)) {
-      $pdo->majNbJustificatifs($_SESSION['idVisi'], $_SESSION['date'], $nbJust);
+      $pdo->majNbJustificatifs($_SESSION['idV'], $_SESSION['date'], $nbJust);
       ?>
       <script>alert("<?php echo htmlspecialchars('Votre fiche de frais a bien été corrigée ! ', ENT_QUOTES); ?>")</script>
       <?php
@@ -63,20 +63,20 @@ switch ($action) {
       ajouterErreur('Les valeurs des frais doivent être numériques');
       include 'vues/v_erreurs.php';
     }
-    $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($_SESSION['idVisi'], $_SESSION['date']);
-    $lesFraisForfait = $pdo->getLesFraisForfait($_SESSION['idVisi'], $_SESSION['date']);
-    $lesInfosFicheFrais = $pdo->getLesInfosFicheFrais($_SESSION['idVisi'], $_SESSION['date']);
+    $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($_SESSION['idV'], $_SESSION['date']);
+    $lesFraisForfait = $pdo->getLesFraisForfait($_SESSION['idV'], $_SESSION['date']);
+    $lesInfosFicheFrais = $pdo->getLesInfosFicheFrais($_SESSION['idV'], $_SESSION['date']);
     include'vues/comptable/v_etatFraisComptable.php';
 
     break;
   case 'CorrigerFraisForfait':
-    $lesMois = $pdo->getLesMoisDisponiblesCR($_SESSION['idVisi']);
+    $lesMois = $pdo->getLesMoisDisponiblesCR($_SESSION['idV']);
     $moisASelectionne = $_SESSION['date'];
     include 'vues/comptable/v_listeMoisComptable.php';
-    $selectedValue = $_SESSION['idVisi'];
+    $selectedValue = $_SESSION['idV'];
     $lesFrais = filter_input(INPUT_POST, 'lesFrais', FILTER_DEFAULT, FILTER_FORCE_ARRAY);
     if (lesQteFraisValides($lesFrais)) {
-      $pdo->majFraisForfait($_SESSION['idVisi'], $_SESSION['date'], $lesFrais);
+      $pdo->majFraisForfait($_SESSION['idV'], $_SESSION['date'], $lesFrais);
       ?>
       <script>alert("<?php echo htmlspecialchars('Votre fiche de frais a bien été corrigée ! ', ENT_QUOTES); ?>")</script>
       <?php
@@ -84,16 +84,16 @@ switch ($action) {
       ajouterErreur('Les valeurs des frais doivent être numériques');
       include 'vues/v_erreurs.php';
     }
-    $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($_SESSION['idVisi'], $_SESSION['date']);
-    $lesFraisForfait = $pdo->getLesFraisForfait($_SESSION['idVisi'], $_SESSION['date']);
-    $lesInfosFicheFrais = $pdo->getLesInfosFicheFrais($_SESSION['idVisi'], $_SESSION['date']);
+    $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($_SESSION['idV'], $_SESSION['date']);
+    $lesFraisForfait = $pdo->getLesFraisForfait($_SESSION['idV'], $_SESSION['date']);
+    $lesInfosFicheFrais = $pdo->getLesInfosFicheFrais($_SESSION['idV'], $_SESSION['date']);
     include'vues/comptable/v_etatFraisComptable.php';
     break;
   case 'CorrigerElemHorsForfait' :
-    $lesMois = $pdo->getLesMoisDisponiblesCR($_SESSION['idVisi']);
+    $lesMois = $pdo->getLesMoisDisponiblesCR($_SESSION['idV']);
     $moisASelectionne = $_SESSION['date'];
     include 'vues/comptable/v_listeMoisComptable.php';
-    $selectedValue = $_SESSION['idVisi'];
+    $selectedValue = $_SESSION['idV'];
     $lesHorsForfaitDate = (filter_input(INPUT_POST, 'lesDates', FILTER_DEFAULT, FILTER_FORCE_ARRAY));
     $lesHorsForfaitLibelle = (filter_input(INPUT_POST, 'lesLibelles', FILTER_DEFAULT, FILTER_FORCE_ARRAY));
     $lesHorsForfaitMontant = (filter_input(INPUT_POST, 'lesMontants', FILTER_DEFAULT, FILTER_FORCE_ARRAY));
@@ -106,7 +106,7 @@ switch ($action) {
             include 'vues/v_erreurs.php';
             break 3;
           } else {
-            $pdo->majFraisHorsForfait($_SESSION['idVisi'], $_SESSION['date'], $lesHorsForfaitLibelle, $lesHorsForfaitMontant, $lesHorsForfaitDate);
+            $pdo->majFraisHorsForfait($_SESSION['idV'], $_SESSION['date'], $lesHorsForfaitLibelle, $lesHorsForfaitMontant, $lesHorsForfaitDate);
             ?>
             <script>alert("<?php echo htmlspecialchars('Votre fiche de frais a bien été corrigée ! ', ENT_QUOTES); ?>")</script>
             <?php
@@ -115,9 +115,9 @@ switch ($action) {
         }
       }
     }
-    $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($_SESSION['idVisi'], $_SESSION['date']);
-    $lesFraisForfait = $pdo->getLesFraisForfait($_SESSION['idVisi'], $_SESSION['date']);
-    $lesInfosFicheFrais = $pdo->getLesInfosFicheFrais($_SESSION['idVisi'], $_SESSION['date']);
+    $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($_SESSION['idV'], $_SESSION['date']);
+    $lesFraisForfait = $pdo->getLesFraisForfait($_SESSION['idV'], $_SESSION['date']);
+    $lesInfosFicheFrais = $pdo->getLesInfosFicheFrais($_SESSION['idV'], $_SESSION['date']);
     include'vues/comptable/v_etatFraisComptable.php';
     break;
   case 'supprimerFrais':
@@ -167,7 +167,7 @@ switch ($action) {
     <?php
     break;
   case 'Valider' :
-    $pdo->validerFicheDeFrais($_SESSION['idVisi'], $_SESSION['date'], (string)$_SESSION['montant']);
+    $pdo->validerFicheDeFrais($_SESSION['idV'], $_SESSION['date'], (string)$_SESSION['montant']);
     ?> </br>
     <div class = "alert alert-success" role = "alert">
       <p>Votre fiche de frais a bien été validée ! <a href = "index.php?uc=validerFichesDeFrais&action=selectionnerVisiteur">Cliquez ici</a>

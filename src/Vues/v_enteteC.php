@@ -52,7 +52,7 @@
                     <li class="nav-item">
                         <a href="index.php?uc=suivreFrais&action=saisirFrais" class="nav-link <?php if ($uc == 'gererFrais') { ?>active<?php } else { ?>link-body-emphasis<?php } ?>">
                             <span class="bi bi-pencil-fill me-2"></span>
-                            Voir les fiches
+                            Valider fiches de frais
                         </a>
                     </li>
                     <li class="nav-item">
@@ -83,3 +83,18 @@
                         </div>
                     </div>
                 </div>
+                <?php
+            if ($estConnecteC) {
+                ?>
+
+            <?php
+            } else {
+                ?>
+                <h1>
+                    <img src="./images/logo.jpg"
+                    class="img-fluid mx-auto d-block"
+                    alt="Laboratoire Galaxy-Swiss Bourdin"
+                    title="Laboratoire Galaxy-Swiss Bourdin">
+                </h1>
+                <?php
+            }

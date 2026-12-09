@@ -65,6 +65,7 @@ switch ($action) {
         if ($_SESSION['role'] == "visiteur") {
             if ($pdo->getCodeVisiteur($_SESSION['idV'])  !== $code) {
                 Utilitaires::ajouterErreur('Code de vérification incorrect');
+                include PATH_VIEWS . 'v_entete.php';
                 include PATH_VIEWS . 'v_erreurs.php';
                 include PATH_VIEWS . 'v_code2facteurs.php';
             } else {
@@ -74,6 +75,7 @@ switch ($action) {
         } else {
             if ($pdo->getCodeVisiteur($_SESSION['idC'])  !== $code) {
                 Utilitaires::ajouterErreur('Code de vérification incorrect');
+                include PATH_VIEWS . 'v_enteteC.php';
                 include PATH_VIEWS . 'v_erreurs.php';
                 include PATH_VIEWS . 'v_code2facteurs.php';
             } else {
