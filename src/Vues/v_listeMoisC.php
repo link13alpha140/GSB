@@ -18,7 +18,7 @@
 
 ?>
     <div class="col-md-4">
-        <form action="index.php?uc=etatFrais&action=voirEtatFrais" 
+        <form action="index.php?uc=validationFrais&action=afficherFiche" 
               method="post" role="form">
             <div class="mb-3">
                 <label for="lstMois" accesskey="n" class="form-label">Mois : </label>
@@ -45,8 +45,6 @@
                 </select>
             </div>
             <input id="ok" type="submit" value="Valider" class="btn btn-success" 
-                   role="button">
-            <input id="annuler" type="reset" value="Effacer" class="btn btn-danger" 
                    role="button">
         </form>
     </div>

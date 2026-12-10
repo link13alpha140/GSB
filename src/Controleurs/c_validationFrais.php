@@ -36,6 +36,16 @@ if ($estConnecteC) {
             $moisASelectionner = $lesCles[0];
             include PATH_VIEWS . 'v_listeMoisC.php';
             break;
+        case 'afficherFiche':
+          $lesVisiteurs = $pdo->getVisiteurs();
+          include PATH_VIEWS . 'v_listeVisiteur.php';
+          $idVisiteur = filter_input(INPUT_POST, 'lstVisiteurs', FILTER_SANITIZE_STRING);
+          $visiteurASelectionner = $idVisiteur;
+          $lesMois = $pdo->getLesMoisDisponibles($idVisiteur);
+          $leMois = filter_input(INPUT_POST, 'lstMois', FILTER_SANITIZE_STRING);
+          $moisASelectionner = $leMois;
+          include PATH_VIEWS . 'v_listeMoisC.php';
+          break;
 
     }
 
