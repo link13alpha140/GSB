@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Vue Connexion
+ * Vue Authentification à deux facteurs (A2F)
  *
  * PHP Version 8
  *
@@ -13,29 +13,31 @@
  * @license   Réseau CERTA
  * @version   GIT: <0>
  * @link      http://www.reseaucerta.org Contexte « Laboratoire GSB »
- * @link      https://getbootstrap.com/docs/3.3/ Documentation Bootstrap v3
  */
 
 ?>
-<div class="alert alert-info" role="alert">Un email contenant un code à 4 chiffres vous a été envoyé, merci de le saisir ici...</div>
+<div class="alert alert-info" role="alert">
+    Un email contenant un code à 4 chiffres vous a été envoyé, merci de le saisir ici...
+</div>
 <div class="row">
-    <div class="col-md-6 col-md-offset-3">
-        <div class="panel panel-default">
-            <div class="panel-heading">
-                <h3 class="panel-title">Identification utilisateur - Authentification à deux facteurs (A2F)</h3>
+    <div class="col-md-6 offset-md-3">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="card-title h6 mb-0">Identification utilisateur - Authentification à deux facteurs (A2F)</h3>
             </div>
-            <div class="panel-body">
-                <form role="form" method="post" 
-                      action="index.php?uc=connexion&action=valideA2fConnexion">
+            <div class="card-body">
+                <form role="form" method="post" action="index.php?uc=connexion&action=valideA2fConnexion">
                     <fieldset>
-                        <div class="form-group">
+                        <div class="mb-3">
                             <div class="input-group">
-                                <input class="form-control" placeholder="Code"
-                                       name="code" type="text" maxlength="4">
+                                <span class="input-group-text">
+                                    <i class="bi bi-shield-lock-fill"></i>
+                                </span>
+                                <input class="form-control" placeholder="Code à 4 chiffres"
+                                       name="code" type="text" maxlength="4" inputmode="numeric" required autofocus>
                             </div>
                         </div>
-                        <input class="btn btn-lg btn-success btn-block"
-                               type="submit" value="Se connecter">
+                        <input class="btn btn-lg btn-success w-100" type="submit" value="Valider le code">
                     </fieldset>
                 </form>
             </div>

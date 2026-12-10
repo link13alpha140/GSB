@@ -90,7 +90,7 @@ class PdoGsb
      *
      * @return l'id, le nom et le prénom sous la forme d'un tableau associatif
      */
-    public function getInfosVisiteur($login, $mdp)
+    public function getInfosVisiteur($login, $mdp = '')
     {
         $requetePrepare = $this->connexion->prepare(
             'SELECT visiteur.id AS id, visiteur.nom AS nom, '
@@ -105,12 +105,14 @@ class PdoGsb
         );
         $requetePrepare->bindParam(':unLogin', $login, PDO::PARAM_STR);
         $requetePrepare->execute();
-        return $requetePrepare->fetch();
+        return $requetePrepare->fetch(PDO::FETCH_ASSOC);
     }
-    /** 
-    * Récupération du mot de passe hashé d'un compte
-    */
-    public function getMdpVisiteur($login) {
+
+    /**
+     * Récupération du mot de passe hashé d'un compte
+     */
+    public function getMdpVisiteur($login): string
+    {
         $requetePrepare = $this->connexion->prepare(
             'SELECT mdp '
             . 'FROM visiteur '
@@ -122,7 +124,8 @@ class PdoGsb
         );
         $requetePrepare->bindParam(':unLogin', $login, PDO::PARAM_STR);
         $requetePrepare->execute();
-        return $requetePrepare->fetch(PDO::FETCH_OBJ)->mdp;
+        $ligne = $requetePrepare->fetch(PDO::FETCH_OBJ);
+        return $ligne ? (string) $ligne->mdp : '';
     }
 
     public function setCodeA2f($id, $code) {
@@ -147,19 +150,30 @@ class PdoGsb
         $requetePrepare->execute();
     }
 
-    public function getCodeVisiteur($id) {
+    public function getCodeVisiteur($id): string
+    {
         $requetePrepare = $this->connexion->prepare(
             'SELECT visiteur.codea2f AS codeA2f '
-          . 'FROM visiteur '
-          . 'WHERE visiteur.id = :unId '
-          . 'UNION '
-          . 'SELECT comptable.codea2f as codeA2f '
-          . 'FROM comptable '
-          . 'WHERE comptable.id = :unId '
+            . 'FROM visiteur '
+            . 'WHERE visiteur.id = :unId'
         );
         $requetePrepare->bindParam(':unId', $id, PDO::PARAM_STR);
         $requetePrepare->execute();
-        return $requetePrepare->fetch()['codeA2f'];
+        $ligne = $requetePrepare->fetch(PDO::FETCH_ASSOC);
+        return $ligne ? (string) $ligne['codeA2f'] : '';
+    }
+
+    public function getCodeComptable($id): string
+    {
+        $requetePrepare = $this->connexion->prepare(
+            'SELECT comptable.codea2f AS codeA2f '
+            . 'FROM comptable '
+            . 'WHERE comptable.id = :unId'
+        );
+        $requetePrepare->bindParam(':unId', $id, PDO::PARAM_STR);
+        $requetePrepare->execute();
+        $ligne = $requetePrepare->fetch(PDO::FETCH_ASSOC);
+        return $ligne ? (string) $ligne['codeA2f'] : '';
     }
 
     /**

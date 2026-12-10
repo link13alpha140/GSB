@@ -23,33 +23,31 @@ require '../config/define.php';
 
 session_start();
 
-
 $pdo = PdoGsb::getPdoGsb();
 $estConnecte = Utilitaires::estConnecte();
 $estConnecteC = Utilitaires::estConnecteC();
 
-
-
 $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+$action = filter_input(INPUT_GET, 'action', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
-
-if ((empty($uc)) && (!$estConnecte && !$estConnecteC)) {
-    require PATH_VIEWS . 'v_entete.php';
+if (!$estConnecte && !$estConnecteC) {
     $uc = 'connexion';
-} elseif ($uc && (!$estConnecte && !$estConnecteC)) {
-    $uc = 'connexion';
-} elseif ((empty($uc)) && $estConnecte ) {
-    require PATH_VIEWS . 'v_entete.php';
+} elseif (empty($uc)) {
+    $uc = $estConnecteC ? 'accueilC' : 'accueil';
+} elseif ($estConnecte && in_array($uc, ['accueilC', 'validationFrais', 'suivreFrais', 'deconnexionC'], true)) {
     $uc = 'accueil';
-} elseif ((empty($uc)) && $estConnecteC ) {
-    require PATH_VIEWS . 'v_enteteC.php';
+} elseif ($estConnecteC && in_array($uc, ['accueil', 'gererFrais', 'etatFrais', 'deconnexion'], true)) {
     $uc = 'accueilC';
-} elseif ($uc && ($estConnecte && !$estConnecteC)) {
-    require PATH_VIEWS . 'v_entete.php';
-} elseif ($uc && ($estConnecteC && !$estConnecte)) {
-    require PATH_VIEWS . 'v_enteteC.php';
-} else {
-    require PATH_VIEWS . 'v_entete.php';
+}
+
+$enCoursConnexion = ($uc === 'connexion' && in_array($action, ['valideConnexion', 'valideA2fConnexion'], true));
+
+if (!$enCoursConnexion) {
+    if ($estConnecteC) {
+        require_once PATH_VIEWS . 'v_enteteC.php';
+    } else {
+        require_once PATH_VIEWS . 'v_entete.php';
+    }
 }
 
 switch ($uc) {
@@ -85,4 +83,5 @@ switch ($uc) {
         include PATH_VIEWS . 'v_erreurs.php';
         break;
 }
+
 require PATH_VIEWS . 'v_pied.php';

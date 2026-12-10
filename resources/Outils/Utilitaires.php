@@ -55,6 +55,7 @@ abstract class Utilitaires
      */
     public static function connecter($idVisiteur, $nom, $prenom, $role): void
     {
+        unset($_SESSION['idC'], $_SESSION['codeA2f']);
         $_SESSION['idV'] = $idVisiteur;
         $_SESSION['nom'] = $nom;
         $_SESSION['prenom'] = $prenom;
@@ -63,6 +64,7 @@ abstract class Utilitaires
 
     public static function connecterC($idVisiteur, $nom, $prenom, $role): void
     {
+        unset($_SESSION['idV'], $_SESSION['codeA2f']);
         $_SESSION['idC'] = $idVisiteur;
         $_SESSION['nom'] = $nom;
         $_SESSION['prenom'] = $prenom;
@@ -76,6 +78,7 @@ abstract class Utilitaires
      */
     public static function deconnecter(): void
     {
+        $_SESSION = array();
         session_destroy();
     }
 
