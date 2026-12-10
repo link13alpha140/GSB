@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Vue État de Frais
+ * Vue Liste des mois
  *
  * PHP Version 8
  *
@@ -17,64 +17,31 @@
  */
 
 ?>
-<hr>
-<div class="card border-primary mb-4">
-    <div class="card-header bg-primary text-white border-primary">Fiche de frais du mois 
-        <?php echo $numMois . '-' . $numAnnee ?> : </div>
-    <div class="card-body">
-        <strong><u>Etat :</u></strong> <?php echo $libEtat ?>
-        depuis le <?php echo $dateModif ?> <br> 
-        <strong><u>Montant validé :</u></strong> <?php echo $montantValide ?>
+<div class="row">
+    <div class="col-md-4">
     </div>
-</div>
-<div class="card border-info-subtle mb-4">
-    <div class="card-header bg-info-subtle text-info-emphasis border-info-subtle">Eléments forfaitisés</div>
-    <div class="table-responsive">
-        <table class="table table-bordered mb-0">
-            <tr>
-                <?php
-                foreach ($lesFraisForfait as $unFraisForfait) {
-                    $libelle = $unFraisForfait['libelle']; ?>
-                    <th> <?php echo htmlspecialchars($libelle) ?></th>
+    <div class="col-md-4">
+        <form action="index.php?uc=etatFrais&action=voirEtatFrais" 
+              method="post" role="form">
+            <div class="mb-3">
+                <label for="lstMois" accesskey="n" class="form-label">Mois : </label>
+                <select id="lstMois" name="lstMois" class="form-select">
                     <?php
-                }
-                ?>
-            </tr>
-            <tr>
-                <?php
-                foreach ($lesFraisForfait as $unFraisForfait) {
-                    $quantite = $unFraisForfait['quantite']; ?>
-                    <td class="qteForfait"><?php echo $quantite ?> </td>
-                    <?php
-                }
-                ?>
-            </tr>
-        </table>
-    </div>
-</div>
-<div class="card border-info-subtle mb-4">
-    <div class="card-header bg-info-subtle text-info-emphasis border-info-subtle">Descriptif des éléments hors forfait - 
-        <?php echo $nbJustificatifs ?> justificatifs reçus</div>
-    <div class="table-responsive">
-        <table class="table table-bordered mb-0">
-            <tr>
-                <th class="date">Date</th>
-                <th class="libelle">Libellé</th>
-                <th class='montant'>Montant</th>                
-            </tr>
-            <?php
-            foreach ($lesFraisHorsForfait as $unFraisHorsForfait) {
-                $date = $unFraisHorsForfait['date'];
-                $libelle = htmlspecialchars($unFraisHorsForfait['libelle']);
-                $montant = $unFraisHorsForfait['montant']; ?>
-                <tr>
-                    <td><?php echo $date ?></td>
-                    <td><?php echo $libelle ?></td>
-                    <td><?php echo $montant ?></td>
-                </tr>
-                <?php
-            }
-            ?>
-        </table>
+                    foreach ($lesVisiteurs as $unVisiteur) {
+                            ?>
+                                    <?php echo $unVisiteur?>
+                            <?php
+                        } 
+                        
+                    
+                    ?>    
+
+                </select>
+            </div>
+            <input id="ok" type="submit" value="Valider" class="btn btn-success" 
+                   role="button">
+            <input id="annuler" type="reset" value="Effacer" class="btn btn-danger" 
+                   role="button">
+        </form>
     </div>
 </div>

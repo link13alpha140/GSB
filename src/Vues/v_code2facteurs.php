@@ -30,9 +30,6 @@
                     <fieldset>
                         <div class="form-group">
                             <div class="input-group">
-                                <span class="input-group-addon">
-                                    <i class="glyphicon glyphicon-qrcode"></i>
-                                </span>
                                 <input class="form-control" placeholder="Code"
                                        name="code" type="text" maxlength="4">
                             </div>

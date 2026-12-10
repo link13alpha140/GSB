@@ -50,15 +50,15 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="index.php?uc=suivreFrais&action=saisirFrais" class="nav-link <?php if ($uc == 'gererFrais') { ?>active<?php } else { ?>link-body-emphasis<?php } ?>">
+                        <a href="index.php?uc=suivreFrais&action=selectionnerSuiviVisiteur" class="nav-link <?php if ($uc == 'gererFrais') { ?>active<?php } else { ?>link-body-emphasis<?php } ?>">
                             <span class="bi bi-pencil-fill me-2"></span>
-                            Valider fiches de frais
+                            Suivre fiches de frais
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="index.php?uc=validationFrais&action=selectionnerMois" class="nav-link <?php if ($uc == 'etatFrais') { ?>active<?php } else { ?>link-body-emphasis<?php } ?>">
+                        <a href="index.php?uc=validationFrais&action=selectionnerVisiteur" class="nav-link <?php if ($uc == 'etatFrais') { ?>active<?php } else { ?>link-body-emphasis<?php } ?>">
                             <span class="bi bi-card-list me-2"></span>
-                            Suivre paiement fiche
+                            Valider paiement fiche
                         </a>
                     </li>
                 </ul>

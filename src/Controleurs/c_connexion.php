@@ -29,9 +29,11 @@ switch ($action) {
     case 'valideConnexion':
         $login = filter_input(INPUT_POST, 'login', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $mdp = filter_input(INPUT_POST, 'mdp', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        if(!empty($login || $mdp)) {
         $visiteur = $pdo->getInfosVisiteur($login, $mdp);
         if (!password_verify($mdp,$pdo->getMdpVisiteur($login))) {
             Utilitaires::ajouterErreur('Login ou mot de passe incorrect');
+            include PATH_VIEWS . 'v_entete.php';
             include PATH_VIEWS . 'v_erreurs.php';
             include PATH_VIEWS . 'v_connexion.php';
         } else {
@@ -58,6 +60,12 @@ switch ($action) {
             mail($email, '[GSB-AppliFrais] Code de vérification', "Code : $code");
             
             include PATH_VIEWS . 'v_code2facteurs.php';
+        }
+        } else {
+            Utilitaires::ajouterErreur('Login ou mot de passe vide');
+            include PATH_VIEWS . 'v_entete.php';
+            include PATH_VIEWS . 'v_erreurs.php';
+            include PATH_VIEWS . 'v_connexion.php';
         }
         break;
     case 'valideA2fConnexion':

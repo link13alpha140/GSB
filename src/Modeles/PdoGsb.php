@@ -536,4 +536,17 @@ class PdoGsb
         $requetePrepare->bindParam(':unMois', $mois, PDO::PARAM_STR);
         $requetePrepare->execute();
     }
+
+   
+  public function getVisiteurs()
+  {
+      $requetePrepare = $this->connexion->prepare(
+          'SELECT visiteur.nom AS nom, '
+          . 'visiteur.prenom AS prenom,  '
+          . 'visiteur.id AS id '
+          . 'FROM visiteur '
+      );
+      $requetePrepare->execute();
+      return $requetePrepare->fetchAll(PDO::FETCH_ASSOC);;
+  }
 }
