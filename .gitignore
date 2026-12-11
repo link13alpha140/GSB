@@ -1,3 +1,4 @@
 PhotoSource/
 .vscode/
 public/.user.ini
+resources/pdf/*.pdf

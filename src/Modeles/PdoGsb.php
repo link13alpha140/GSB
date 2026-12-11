@@ -14,13 +14,14 @@
  * @author    José GIL <jgil@ac-nice.fr>
  * @copyright 2026 Réseau CERTA
  * @license   Réseau CERTA
- * @version   Release: 1.2
+ * @version   Release: 2.0
  * @link      http://www.php.net/manual/fr/book.pdo.php PHP Data Objects sur php.net
  */
 
 namespace Modeles;
 
 use PDO;
+use Outils\PdfGsb;
 use Outils\Utilitaires;
 
 require_once __DIR__ . '/../../config/bdd.php';
@@ -32,7 +33,7 @@ class PdoGsb
 
     /**
      * Constructeur privé, crée l'instance de PDO qui sera sollicitée
-     * pour toutes les méthodes de la classe.
+     * pour toutes les méthodes de la classe et vérifie les référentiels requis.
      */
     private function __construct()
     {
@@ -40,6 +41,27 @@ class PdoGsb
         $this->connexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $this->connexion->query('SET CHARACTER SET utf8');
         $this->initialiserReferentielsMetier();
+    }
+
+    /**
+     * Méthode destructeur appelée dès qu'il n'y a plus de référence sur l'objet.
+     */
+    public function __destruct()
+    {
+        $this->connexion = null;
+    }
+
+    /**
+     * Fonction statique qui crée l'unique instance de la classe (Singleton).
+     *
+     * @return PdoGsb L'unique objet de la classe PdoGsb
+     */
+    public static function getPdoGsb(): PdoGsb
+    {
+        if (self::$instance === null) {
+            self::$instance = new PdoGsb();
+        }
+        return self::$instance;
     }
 
     /**
@@ -87,24 +109,18 @@ class PdoGsb
     }
 
     /**
-     * Méthode destructeur appelée dès qu'il n'y a plus de référence sur l'objet.
-     */
-    public function __destruct()
-    {
-        $this->connexion = null;
-    }
-
-    /**
-     * Fonction statique qui crée l'unique instance de la classe (Singleton).
+     * Invalide le fichier PDF en cache d'une fiche de frais lorsqu'elle est modifiée (Tâche 8 Green-IT).
      *
-     * @return PdoGsb L'unique objet de la classe PdoGsb
+     * @param string $idVisiteur ID du visiteur
+     * @param string $mois       Mois au format aaaamm
+     *
+     * @return void
      */
-    public static function getPdoGsb(): PdoGsb
+    private function invaliderCachePdf(string $idVisiteur, string $mois): void
     {
-        if (self::$instance === null) {
-            self::$instance = new PdoGsb();
+        if (class_exists(PdfGsb::class)) {
+            PdfGsb::invaliderCache($idVisiteur, $mois);
         }
-        return self::$instance;
     }
 
     /**
@@ -268,7 +284,7 @@ class PdoGsb
      *
      * @param string $idVisiteur ID du visiteur
      * @param string $idVehicule Code du type de véhicule
-     * @param string $mois       Mois éventuel
+     * @param string $mois       Mois éventuel dont le cache PDF doit être rafraîchi
      *
      * @return void
      */
@@ -289,6 +305,10 @@ class PdoGsb
         $requetePrepare->bindParam(':idVehicule', $idVehicule, PDO::PARAM_STR);
         $requetePrepare->bindParam(':unIdVisiteur', $idVisiteur, PDO::PARAM_STR);
         $requetePrepare->execute();
+
+        if ($mois !== '') {
+            $this->invaliderCachePdf($idVisiteur, $mois);
+        }
     }
 
     /**
@@ -439,6 +459,8 @@ class PdoGsb
         $majDate->bindParam(':unIdVisiteur', $idVisiteur, PDO::PARAM_STR);
         $majDate->bindParam(':unMois', $mois, PDO::PARAM_STR);
         $majDate->execute();
+
+        $this->invaliderCachePdf($idVisiteur, $mois);
     }
 
     /**
@@ -463,6 +485,8 @@ class PdoGsb
         $requetePrepare->bindParam(':unIdVisiteur', $idVisiteur, PDO::PARAM_STR);
         $requetePrepare->bindParam(':unMois', $mois, PDO::PARAM_STR);
         $requetePrepare->execute();
+
+        $this->invaliderCachePdf($idVisiteur, $mois);
     }
 
     /**
@@ -538,7 +562,8 @@ class PdoGsb
     }
 
     /**
-     * Crée une nouvelle fiche de frais lors de la première saisie mensuelle du visiteur.
+     * Crée une nouvelle fiche de frais lors de la première saisie mensuelle du visiteur,
+     * en clôturant au préalable sa dernière fiche si elle était encore à l'état 'CR'.
      *
      * @param string $idVisiteur ID du visiteur
      * @param string $mois       Mois sous la forme aaaamm
@@ -582,6 +607,8 @@ class PdoGsb
         $requetePrepare->bindParam(':uneDate', $dateAnglaise, PDO::PARAM_STR);
         $requetePrepare->bindParam(':unMontant', $montantStr, PDO::PARAM_STR);
         $requetePrepare->execute();
+
+        $this->invaliderCachePdf($idVisiteur, $mois);
     }
 
     /**
@@ -614,6 +641,8 @@ class PdoGsb
         $requetePrepare->bindParam(':unMontant', $montantStr, PDO::PARAM_STR);
         $requetePrepare->bindParam(':unIdFrais', $idFrais, PDO::PARAM_INT);
         $requetePrepare->execute();
+
+        $this->invaliderCachePdf($ligne['idvisiteur'], $ligne['mois']);
     }
 
     /**
@@ -625,11 +654,16 @@ class PdoGsb
      */
     public function supprimerFraisHorsForfait($idFrais): void
     {
+        $ligne = $this->getUnFraisHorsForfait((int) $idFrais);
         $requetePrepare = $this->connexion->prepare(
             'DELETE FROM lignefraishorsforfait WHERE lignefraishorsforfait.id = :unIdFrais'
         );
         $requetePrepare->bindParam(':unIdFrais', $idFrais, PDO::PARAM_STR);
         $requetePrepare->execute();
+
+        if (is_array($ligne)) {
+            $this->invaliderCachePdf($ligne['idvisiteur'], $ligne['mois']);
+        }
     }
 
     /**
@@ -658,10 +692,13 @@ class PdoGsb
         $requetePrepare->bindParam(':nouveauLibelle', $nouveauLibelle, PDO::PARAM_STR);
         $requetePrepare->bindParam(':unIdFrais', $idFrais, PDO::PARAM_INT);
         $requetePrepare->execute();
+
+        $this->invaliderCachePdf($ligne['idvisiteur'], $ligne['mois']);
     }
 
     /**
      * Reporte une ligne de frais hors forfait sur le mois suivant (Tâche 1, Exceptions 7.a & 8.a).
+     * Crée la fiche du mois suivant à l'état 'CR' avec des forfaits à 0 si elle n'existe pas encore.
      *
      * @param int $idFrais Identifiant de la ligne hors forfait
      *
@@ -695,6 +732,9 @@ class PdoGsb
         $requetePrepare->bindParam(':unLibelle', $libelle, PDO::PARAM_STR);
         $requetePrepare->bindParam(':unIdFrais', $idFrais, PDO::PARAM_INT);
         $requetePrepare->execute();
+
+        $this->invaliderCachePdf($idVisiteur, $moisOrigine);
+        $this->invaliderCachePdf($idVisiteur, $moisSuivant);
 
         return $moisSuivant;
     }
@@ -730,7 +770,8 @@ class PdoGsb
     }
 
     /**
-     * Retourne la liste des mois proposés à la validation comptable.
+     * Retourne la liste des mois proposés à la validation comptable :
+     * combine les 12 derniers mois selon la date du jour et les mois ayant des fiches clôturées ('CL') en base.
      *
      * @return array Tableau associatif indexé par mois (aaaamm), trié par ordre décroissant
      */
@@ -805,7 +846,7 @@ class PdoGsb
      *
      * @param string $idVisiteur ID du visiteur
      * @param string $mois       Mois sous la forme aaaamm
-     * @param string $etat       Nouvel état de la fiche
+     * @param string $etat       Nouvel état de la fiche ('CR', 'CL', 'VA', 'MP', 'RB')
      *
      * @return void
      */
@@ -821,10 +862,14 @@ class PdoGsb
         $requetePrepare->bindParam(':unIdVisiteur', $idVisiteur, PDO::PARAM_STR);
         $requetePrepare->bindParam(':unMois', $mois, PDO::PARAM_STR);
         $requetePrepare->execute();
+
+        $this->invaliderCachePdf($idVisiteur, $mois);
     }
 
     /**
-     * Calcule le montant total remboursable d'une fiche de frais (hors frais marqués "REFUSE :" - Tâche 4).
+     * Calcule le montant total remboursable d'une fiche de frais :
+     * somme des forfaits (avec barème kilométrique véhicule - Tâche 6)
+     * + somme des frais hors forfait non refusés (hors préfixe "REFUSE :" - Tâche 4).
      *
      * @param string $idVisiteur ID du visiteur
      * @param string $mois       Mois sous la forme aaaamm
@@ -851,7 +896,8 @@ class PdoGsb
     }
 
     /**
-     * Valide définitivement une fiche de frais clôturée (Tâche 1).
+     * Valide définitivement une fiche de frais clôturée :
+     * enregistre le nombre de justificatifs, le montant validé calculé, l'état 'VA' et la date du jour (Tâche 1).
      *
      * @param string $idVisiteur      ID du visiteur
      * @param string $mois            Mois sous la forme aaaamm
@@ -877,6 +923,8 @@ class PdoGsb
         $requetePrepare->bindParam(':unIdVisiteur', $idVisiteur, PDO::PARAM_STR);
         $requetePrepare->bindParam(':unMois', $mois, PDO::PARAM_STR);
         $requetePrepare->execute();
+
+        $this->invaliderCachePdf($idVisiteur, $mois);
 
         return $montantValide;
     }

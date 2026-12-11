@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Gestion de l'affichage des frais (avec barème véhicule - Tâche 6)
+ * Gestion de l'affichage des frais et de l'export PDF (Tâches 6, 7 et 8)
  *
  * PHP Version 8
  *
@@ -15,6 +15,7 @@
  * @link      http://www.reseaucerta.org Contexte « Laboratoire GSB »
  */
 
+use Outils\PdfGsb;
 use Outils\Utilitaires;
 
 $action = filter_input(INPUT_GET, 'action', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
@@ -53,4 +54,17 @@ switch ($action) {
             include PATH_VIEWS . 'v_etatFrais.php';
         }
         break;
+
+    case 'telechargerPdf':
+        $leMois = (string) filter_input(INPUT_GET, 'mois', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $lesInfosFicheFrais = $pdo->getLesInfosFicheFrais($idVisiteur, $leMois);
+        if (!preg_match('/^[0-9]{6}$/', $leMois) || !is_array($lesInfosFicheFrais)) {
+            require_once PATH_VIEWS . 'v_entete.php';
+            Utilitaires::ajouterErreur('Fiche de frais introuvable pour la génération du PDF.');
+            include PATH_VIEWS . 'v_erreurs.php';
+            require PATH_VIEWS . 'v_pied.php';
+            exit;
+        }
+        PdfGsb::envoyerPdfFicheFrais($pdo, $idVisiteur, $leMois);
+        exit;
 }

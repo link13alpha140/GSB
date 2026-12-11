@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Vue État de Frais
+ * Vue État de Frais (avec barème véhicule et téléchargement PDF - Tâches 4, 6, 7 et 8)
  *
  * PHP Version 8
  *
@@ -20,8 +20,14 @@ use Outils\Utilitaires;
 ?>
 <hr>
 <div class="card border-primary mb-4">
-    <div class="card-header bg-primary text-white border-primary">Fiche de frais du mois
-        <?php echo htmlspecialchars($numMois . '-' . $numAnnee) ?> :</div>
+    <div class="card-header bg-primary text-white border-primary d-flex flex-wrap justify-content-between align-items-center">
+        <span>Fiche de frais du mois <?php echo htmlspecialchars($numMois . '-' . $numAnnee) ?> :</span>
+        <a href="index.php?uc=etatFrais&action=telechargerPdf&mois=<?php echo urlencode($leMois) ?>"
+           target="_blank"
+           class="btn btn-light btn-sm fw-semibold text-primary">
+            <span class="bi bi-file-earmark-pdf-fill text-danger me-1"></span>Télécharger PDF
+        </a>
+    </div>
     <div class="card-body">
         <strong><u>Etat :</u></strong> <?php echo htmlspecialchars($libEtat) ?>
         depuis le <?php echo htmlspecialchars($dateModif) ?> <br>
