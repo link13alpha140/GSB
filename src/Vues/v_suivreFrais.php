@@ -92,9 +92,14 @@ use Outils\Utilitaires;
         <div class="card-body">
             <div class="row">
                 <div class="col-md-6">
-                    <p class="mb-0">
+                    <p class="mb-1">
                         <strong><u>État actuel :</u></strong> <?= htmlspecialchars($libEtatFiche) ?>
                         depuis le <?= htmlspecialchars($dateModifFr) ?>
+                    </p>
+                    <p class="mb-1">
+                        <strong><u>Véhicule déclaré :</u></strong>
+                        <?= htmlspecialchars($infosVisiteur['libelleVehicule'] ?? 'Véhicule 4CV Essence') ?>
+                        (<?= number_format((float) ($infosVisiteur['tarifKm'] ?? 0.62), 2, ',', ' ') ?> €/km)
                     </p>
                 </div>
                 <div class="col-md-6 text-md-end">

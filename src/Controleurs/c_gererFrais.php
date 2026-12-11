@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Gestion des frais
+ * Gestion de la saisie des frais par le visiteur médical (incluant la puissance véhicule - Tâche 6)
  *
  * PHP Version 8
  *
@@ -22,14 +22,20 @@ $mois = Utilitaires::getMois(date('d/m/Y'));
 $numAnnee = substr($mois, 0, 4);
 $numMois = substr($mois, 4, 2);
 $action = filter_input(INPUT_GET, 'action', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+
+if ($pdo->estPremierFraisMois($idVisiteur, $mois)) {
+    $pdo->creeNouvellesLignesFrais($idVisiteur, $mois);
+}
+
 switch ($action) {
     case 'saisirFrais':
-        if ($pdo->estPremierFraisMois($idVisiteur, $mois)) {
-            $pdo->creeNouvellesLignesFrais($idVisiteur, $mois);
-        }
         break;
     case 'validerMajFraisForfait':
         $lesFrais = filter_input(INPUT_POST, 'lesFrais', FILTER_DEFAULT, FILTER_FORCE_ARRAY);
+        $idVehicule = filter_input(INPUT_POST, 'idVehicule', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        if ($idVehicule) {
+            $pdo->majVehiculeVisiteur($idVisiteur, $idVehicule, $mois);
+        }
         if (Utilitaires::lesQteFraisValides($lesFrais)) {
             $pdo->majFraisForfait($idVisiteur, $mois, $lesFrais);
         } else {
@@ -38,16 +44,18 @@ switch ($action) {
         }
         break;
     case 'validerCreationFrais':
-        $dateFrais = Utilitaires::dateAnglaisVersFrancais(
-            filter_input(INPUT_POST, 'dateFrais', FILTER_SANITIZE_FULL_SPECIAL_CHARS)
-        );
-        $libelle = filter_input(INPUT_POST, 'libelle', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $montant = filter_input(INPUT_POST, 'montant', FILTER_VALIDATE_FLOAT);
+        $dateBrute = (string) filter_input(INPUT_POST, 'dateFrais', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $dateFrais = ($dateBrute !== '' && strpos($dateBrute, '-') !== false)
+            ? Utilitaires::dateAnglaisVersFrancais($dateBrute)
+            : $dateBrute;
+        $libelle = trim((string) filter_input(INPUT_POST, 'libelle', FILTER_SANITIZE_FULL_SPECIAL_CHARS));
+        $montantSaisi = str_replace(',', '.', (string) filter_input(INPUT_POST, 'montant', FILTER_DEFAULT));
+        $montant = filter_var($montantSaisi, FILTER_VALIDATE_FLOAT);
         Utilitaires::valideInfosFrais($dateFrais, $libelle, $montant);
         if (Utilitaires::nbErreurs() != 0) {
             include PATH_VIEWS . 'v_erreurs.php';
         } else {
-            $pdo->creeNouveauFraisHorsForfait($idVisiteur, $mois, $libelle, $dateFrais, $montant);
+            $pdo->creeNouveauFraisHorsForfait($idVisiteur, $mois, $libelle, $dateFrais, (float) $montant);
         }
         break;
     case 'supprimerFrais':
@@ -55,7 +63,11 @@ switch ($action) {
         $pdo->supprimerFraisHorsForfait($idFrais);
         break;
 }
+
+$infosVisiteur = $pdo->getInfosCompletesVisiteur($idVisiteur);
+$lesTypesVehicules = $pdo->getLesTypesVehicules();
 $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($idVisiteur, $mois);
 $lesFraisForfait = $pdo->getLesFraisForfait($idVisiteur, $mois);
+
 require PATH_VIEWS . 'v_listeFraisForfait.php';
 require PATH_VIEWS . 'v_listeFraisHorsForfait.php';

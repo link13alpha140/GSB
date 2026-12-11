@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Vue Validation détaillée d'une fiche de frais par le comptable (Tâches 1 et 4)
+ * Vue Validation détaillée d'une fiche de frais par le comptable (Tâches 1, 4 et 6)
  *
  * PHP Version 8
  *
@@ -55,6 +55,23 @@ $estModifiable = ($idEtat === 'CL');
                     <input type="hidden" name="lstVisiteurs" value="<?= htmlspecialchars($visiteurASelectionner) ?>">
                     <input type="hidden" name="lstMois" value="<?= htmlspecialchars($moisASelectionner) ?>">
                     <fieldset <?= $estModifiable ? '' : 'disabled' ?>>
+                        <div class="mb-3">
+                            <label for="idVehicule" class="form-label fw-bold">
+                                Puissance du véhicule (barème kilométrique) :
+                            </label>
+                            <select id="idVehicule" name="idVehicule" class="form-select">
+                                <?php foreach ($lesTypesVehicules as $unTypeVehicule) {
+                                    $codeVeh = $unTypeVehicule['id'];
+                                    $selectedVeh = ($codeVeh === ($infosVisiteur['idVehicule'] ?? '4CVE')) ? 'selected' : '';
+                                    ?>
+                                    <option value="<?= htmlspecialchars($codeVeh) ?>" <?= $selectedVeh ?>>
+                                        <?= htmlspecialchars($unTypeVehicule['libelle']) ?>
+                                        (<?= number_format((float) $unTypeVehicule['montant'], 2, ',', ' ') ?> €/km)
+                                    </option>
+                                <?php } ?>
+                            </select>
+                        </div>
+                        <hr>
                         <?php foreach ($lesFraisForfait as $unFrais) {
                             $idFrais = $unFrais['idfrais'];
                             $libelle = $unFrais['libelle'];

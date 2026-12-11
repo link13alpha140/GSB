@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Contrôleur de validation des fiches de frais par le service comptable (Tâches 1 et 4)
+ * Contrôleur de validation des fiches de frais par le service comptable (Tâches 1, 4 et 6)
  *
  * PHP Version 8
  *
@@ -24,6 +24,7 @@ if (!$estConnecteC) {
 
 require_once PATH_VIEWS . 'v_enteteC.php';
 
+// Clôture automatique des fiches 'CR' des mois écoulés au lancement de la campagne de validation
 $moisCourant = Utilitaires::getMois(date('d/m/Y'));
 $pdo->cloturerFichesFraisAvantMois($moisCourant);
 
@@ -43,11 +44,25 @@ $messageSucces = '';
 
 switch ($action) {
     case 'selectionnerVisiteur':
+        break;
+
     case 'afficherFiche':
+        break;
+
+    case 'majVehicule':
+        $idVehicule = filter_input(INPUT_POST, 'idVehicule', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        if ($idVisiteur && $idVehicule) {
+            $pdo->majVehiculeVisiteur($idVisiteur, $idVehicule, (string) $leMois);
+            $messageSucces = 'La puissance du véhicule du visiteur a bien été mise à jour.';
+        }
         break;
 
     case 'majFraisForfait':
         $lesFrais = filter_input(INPUT_POST, 'lesFrais', FILTER_DEFAULT, FILTER_FORCE_ARRAY);
+        $idVehicule = filter_input(INPUT_POST, 'idVehicule', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        if ($idVisiteur && $idVehicule) {
+            $pdo->majVehiculeVisiteur($idVisiteur, $idVehicule, (string) $leMois);
+        }
         if ($idVisiteur && $leMois && Utilitaires::lesQteFraisValides($lesFrais)) {
             $pdo->majFraisForfait($idVisiteur, $leMois, $lesFrais);
             $messageSucces = 'La modification des éléments forfaitisés a bien été prise en compte.';
@@ -162,6 +177,7 @@ if ($action !== 'selectionnerVisiteur' && $visiteurASelectionner !== '' && $mois
         $dateModif = Utilitaires::dateAnglaisVersFrancais($lesInfosFicheFrais['dateModif']);
 
         $infosVisiteur = $pdo->getInfosCompletesVisiteur($visiteurASelectionner);
+        $lesTypesVehicules = $pdo->getLesTypesVehicules();
         $lesFraisForfait = $pdo->getLesFraisForfait($visiteurASelectionner, $moisASelectionner);
         $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($visiteurASelectionner, $moisASelectionner);
         $montantEstime = $pdo->calculerMontantFiche($visiteurASelectionner, $moisASelectionner);

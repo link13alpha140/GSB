@@ -25,7 +25,12 @@ use Outils\Utilitaires;
     <div class="card-body">
         <strong><u>Etat :</u></strong> <?php echo htmlspecialchars($libEtat) ?>
         depuis le <?php echo htmlspecialchars($dateModif) ?> <br>
-        <strong><u>Montant validé :</u></strong> <?php echo number_format((float) $montantValide, 2, ',', ' ') ?> €
+        <strong><u>Montant validé :</u></strong> <?php echo number_format((float) $montantValide, 2, ',', ' ') ?> € <br>
+        <?php if (is_array($infosVisiteur)) { ?>
+            <strong><u>Véhicule déclaré :</u></strong>
+            <?php echo htmlspecialchars($infosVisiteur['libelleVehicule']) ?>
+            (<?php echo number_format((float) $infosVisiteur['tarifKm'], 2, ',', ' ') ?> €/km)
+        <?php } ?>
     </div>
 </div>
 <div class="card border-info-subtle mb-4">

@@ -39,15 +39,16 @@ class PdoGsb
         $this->connexion = new PDO(DB_DSN, DB_USER, DB_PWD);
         $this->connexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $this->connexion->query('SET CHARACTER SET utf8');
-        $this->initialiserEtatsPaiement();
+        $this->initialiserReferentielsMetier();
     }
 
     /**
-     * Garantit la présence de l'état 'MP' (Mise en paiement) et le libellé 'Validée' pour 'VA' (Tâche 2).
+     * Garantit de façon non destructive la présence de l'état 'MP' (Mise en paiement)
+     * et du référentiel de barème kilométrique par type de véhicule (Tâches 2 et 6).
      *
      * @return void
      */
-    private function initialiserEtatsPaiement(): void
+    private function initialiserReferentielsMetier(): void
     {
         try {
             $this->connexion->exec(
@@ -57,8 +58,31 @@ class PdoGsb
                 "UPDATE etat SET libelle = 'Validée' "
                 . "WHERE id = 'VA' AND libelle = 'Validée et mise en paiement'"
             );
+
+            $this->connexion->exec(
+                'CREATE TABLE IF NOT EXISTS typevehicule ('
+                . 'id char(6) NOT NULL, '
+                . 'libelle varchar(50) NOT NULL, '
+                . 'montant decimal(5,2) NOT NULL, '
+                . 'PRIMARY KEY (id)'
+                . ') ENGINE=InnoDB DEFAULT CHARSET=utf8mb3'
+            );
+            $this->connexion->exec(
+                "INSERT IGNORE INTO typevehicule (id, libelle, montant) VALUES "
+                . "('4CVD', 'Véhicule 4CV Diesel', 0.52), "
+                . "('56CVD', 'Véhicule 5/6CV Diesel', 0.58), "
+                . "('4CVE', 'Véhicule 4CV Essence', 0.62), "
+                . "('56CVE', 'Véhicule 5/6CV Essence', 0.67)"
+            );
+
+            $colVehicule = $this->connexion->query("SHOW COLUMNS FROM visiteur LIKE 'idvehicule'");
+            if ($colVehicule && !$colVehicule->fetch()) {
+                $this->connexion->exec(
+                    "ALTER TABLE visiteur ADD COLUMN idvehicule char(6) NOT NULL DEFAULT '4CVE'"
+                );
+            }
         } catch (\Throwable $exception) {
-            // Poursuit sans bloquer si droits SQL restreints
+            // Poursuit sans bloquer l'application si l'utilisateur SQL a des droits DDL restreints
         }
     }
 
@@ -202,7 +226,7 @@ class PdoGsb
     }
 
     /**
-     * Retourne l'identité d'un visiteur par son identifiant.
+     * Retourne les informations complètes d'un visiteur (identité, adresse et barème véhicule).
      *
      * @param string $idVisiteur ID du visiteur
      *
@@ -212,12 +236,59 @@ class PdoGsb
     {
         $requetePrepare = $this->connexion->prepare(
             'SELECT visiteur.id AS id, visiteur.nom AS nom, visiteur.prenom AS prenom, '
-            . 'visiteur.adresse AS adresse, visiteur.cp AS cp, visiteur.ville AS ville '
-            . 'FROM visiteur WHERE visiteur.id = :unIdVisiteur'
+            . 'visiteur.adresse AS adresse, visiteur.cp AS cp, visiteur.ville AS ville, '
+            . "COALESCE(visiteur.idvehicule, '4CVE') AS idVehicule, "
+            . "COALESCE(typevehicule.libelle, 'Véhicule 4CV Essence') AS libelleVehicule, "
+            . 'COALESCE(typevehicule.montant, 0.62) AS tarifKm '
+            . 'FROM visiteur '
+            . 'LEFT JOIN typevehicule ON visiteur.idvehicule = typevehicule.id '
+            . 'WHERE visiteur.id = :unIdVisiteur'
         );
         $requetePrepare->bindParam(':unIdVisiteur', $idVisiteur, PDO::PARAM_STR);
         $requetePrepare->execute();
         return $requetePrepare->fetch(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Retourne l'ensemble des catégories de véhicules et leurs tarifs kilométriques (Tâche 6).
+     *
+     * @return array Liste des types de véhicules
+     */
+    public function getLesTypesVehicules(): array
+    {
+        $requetePrepare = $this->connexion->prepare(
+            'SELECT id, libelle, montant FROM typevehicule ORDER BY montant ASC'
+        );
+        $requetePrepare->execute();
+        return $requetePrepare->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Met à jour le type de véhicule associé à un visiteur (Tâche 6).
+     *
+     * @param string $idVisiteur ID du visiteur
+     * @param string $idVehicule Code du type de véhicule
+     * @param string $mois       Mois éventuel
+     *
+     * @return void
+     */
+    public function majVehiculeVisiteur(string $idVisiteur, string $idVehicule, string $mois = ''): void
+    {
+        $verif = $this->connexion->prepare(
+            'SELECT id FROM typevehicule WHERE id = :idVehicule'
+        );
+        $verif->bindParam(':idVehicule', $idVehicule, PDO::PARAM_STR);
+        $verif->execute();
+        if (!$verif->fetch()) {
+            return;
+        }
+
+        $requetePrepare = $this->connexion->prepare(
+            'UPDATE visiteur SET idvehicule = :idVehicule WHERE id = :unIdVisiteur'
+        );
+        $requetePrepare->bindParam(':idVehicule', $idVehicule, PDO::PARAM_STR);
+        $requetePrepare->bindParam(':unIdVisiteur', $idVisiteur, PDO::PARAM_STR);
+        $requetePrepare->execute();
     }
 
     /**
@@ -289,7 +360,8 @@ class PdoGsb
     }
 
     /**
-     * Retourne toutes les lignes de frais au forfait d'un visiteur pour un mois donné.
+     * Retourne toutes les lignes de frais au forfait d'un visiteur pour un mois donné,
+     * en appliquant dynamiquement le tarif kilométrique lié à la puissance de son véhicule (Tâche 6).
      *
      * @param string $idVisiteur ID du visiteur
      * @param string $mois       Mois sous la forme aaaamm
@@ -302,9 +374,13 @@ class PdoGsb
             'SELECT fraisforfait.id AS idfrais, '
             . 'fraisforfait.libelle AS libelle, '
             . 'lignefraisforfait.quantite AS quantite, '
-            . 'fraisforfait.montant AS montant '
+            . "CASE WHEN fraisforfait.id = 'KM' "
+            . 'THEN COALESCE(typevehicule.montant, fraisforfait.montant) '
+            . 'ELSE fraisforfait.montant END AS montant '
             . 'FROM lignefraisforfait '
             . 'INNER JOIN fraisforfait ON fraisforfait.id = lignefraisforfait.idfraisforfait '
+            . 'INNER JOIN visiteur ON visiteur.id = lignefraisforfait.idvisiteur '
+            . 'LEFT JOIN typevehicule ON typevehicule.id = visiteur.idvehicule '
             . 'WHERE lignefraisforfait.idvisiteur = :unIdVisiteur '
             . 'AND lignefraisforfait.mois = :unMois '
             . 'ORDER BY lignefraisforfait.idfraisforfait'
