@@ -37,6 +37,10 @@ $estModifiable = ($idEtat === 'CL');
             (Montant validé : <strong><?= number_format((float) $montantValide, 2, ',', ' ') ?> €</strong>)
         <?php } ?>.
         Seules les fiches à l'état <strong>« Saisie clôturée »</strong> peuvent être modifiées et validées ici.
+        <?php if (in_array($idEtat, ['VA', 'MP'], true)) { ?>
+            <a href="index.php?uc=suivreFrais&action=afficherFiche&idVisiteur=<?= urlencode($visiteurASelectionner) ?>&mois=<?= urlencode($moisASelectionner) ?>"
+               class="alert-link ms-2">Aller au suivi du paiement &rarr;</a>
+        <?php } ?>
     </div>
 <?php } ?>
 

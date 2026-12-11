@@ -39,6 +39,27 @@ class PdoGsb
         $this->connexion = new PDO(DB_DSN, DB_USER, DB_PWD);
         $this->connexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $this->connexion->query('SET CHARACTER SET utf8');
+        $this->initialiserEtatsPaiement();
+    }
+
+    /**
+     * Garantit la présence de l'état 'MP' (Mise en paiement) et le libellé 'Validée' pour 'VA' (Tâche 2).
+     *
+     * @return void
+     */
+    private function initialiserEtatsPaiement(): void
+    {
+        try {
+            $this->connexion->exec(
+                "INSERT IGNORE INTO etat (id, libelle) VALUES ('MP', 'Mise en paiement')"
+            );
+            $this->connexion->exec(
+                "UPDATE etat SET libelle = 'Validée' "
+                . "WHERE id = 'VA' AND libelle = 'Validée et mise en paiement'"
+            );
+        } catch (\Throwable $exception) {
+            // Poursuit sans bloquer si droits SQL restreints
+        }
     }
 
     /**
@@ -795,6 +816,33 @@ class PdoGsb
             'SELECT visiteur.id AS id, visiteur.nom AS nom, visiteur.prenom AS prenom '
             . 'FROM visiteur '
             . 'ORDER BY visiteur.nom ASC, visiteur.prenom ASC'
+        );
+        $requetePrepare->execute();
+        return $requetePrepare->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Retourne toutes les fiches de frais éligibles au suivi du paiement ('VA' ou 'MP') (Tâche 2).
+     *
+     * @return array Liste des fiches validées ou mises en paiement avec identité du visiteur
+     */
+    public function getLesFichesSuiviPaiement(): array
+    {
+        $requetePrepare = $this->connexion->prepare(
+            'SELECT fichefrais.idvisiteur AS idVisiteur, '
+            . 'fichefrais.mois AS mois, '
+            . 'fichefrais.montantvalide AS montantValide, '
+            . 'fichefrais.nbjustificatifs AS nbJustificatifs, '
+            . 'fichefrais.datemodif AS dateModif, '
+            . 'fichefrais.idetat AS idEtat, '
+            . 'etat.libelle AS libEtat, '
+            . 'visiteur.nom AS nom, '
+            . 'visiteur.prenom AS prenom '
+            . 'FROM fichefrais '
+            . 'INNER JOIN visiteur ON visiteur.id = fichefrais.idvisiteur '
+            . 'INNER JOIN etat ON etat.id = fichefrais.idetat '
+            . "WHERE fichefrais.idetat IN ('VA', 'MP') "
+            . 'ORDER BY fichefrais.mois DESC, visiteur.nom ASC, visiteur.prenom ASC'
         );
         $requetePrepare->execute();
         return $requetePrepare->fetchAll(PDO::FETCH_ASSOC);
