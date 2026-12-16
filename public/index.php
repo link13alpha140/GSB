@@ -40,10 +40,11 @@ if (!$estConnecte && !$estConnecteC) {
     $uc = 'accueilC';
 }
 
-$fluxBinaireOuRedirection = ($uc === 'connexion' && in_array($action, ['valideConnexion', 'valideA2fConnexion'], true))
-    || ($uc === 'etatFrais' && $action === 'telechargerPdf');
+$enteteDifferee = ($uc === 'connexion' && in_array($action, ['valideConnexion', 'valideA2fConnexion'], true))
+    || ($uc === 'etatFrais' && $action === 'telechargerPdf')
+    || (in_array($uc, ['deconnexion', 'deconnexionC'], true) && $action === 'demandeDeconnexion');
 
-if (!$fluxBinaireOuRedirection) {
+if (!$enteteDifferee) {
     if ($estConnecteC) {
         require_once PATH_VIEWS . 'v_enteteC.php';
     } else {

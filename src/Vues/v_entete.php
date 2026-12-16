@@ -33,7 +33,9 @@
     <body>
         <div class="d-flex">
             <?php
-            $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+            if (empty($uc)) {
+                $uc = filter_input(INPUT_GET, 'uc', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+            }
             if ($estConnecte) {
                 ?>
             <div class="d-flex flex-column flex-shrink-0 p-3 bg-body-tertiary border-end min-vh-100" style="width: 280px;">

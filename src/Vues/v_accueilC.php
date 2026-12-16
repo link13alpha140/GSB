@@ -19,7 +19,7 @@
 <div id="accueil">
     <h2>
         Gestion des frais<small class="text-muted fw-normal fs-5"> - Comptable :
-            <?= htmlspecialchars($_SESSION['prenom'] . ' ' . $_SESSION['nom']) ?></small>
+            <?= $_SESSION['prenom'] . ' ' . $_SESSION['nom'] ?></small>
     </h2>
 </div>
 <div class="row">
@@ -28,19 +28,19 @@
             <div class="card-header bg-primary text-white border-primary">
                 <h3 class="card-title h6 mb-0">
                     <span class="bi bi-bookmark-fill"></span>
-                    Navigation comptable
+                    Navigation
                 </h3>
             </div>
             <div class="card-body">
                 <div class="row">
-                    <div class="col-12 col-md-12 d-flex flex-wrap gap-3">
+                    <div class="col-12 col-md-12">
                         <a href="index.php?uc=validationFrais&action=selectionnerVisiteur"
-                           class="btn btn-primary btn-lg text-white" role="button">
-                            <span class="bi bi-check2-square"></span>
+                           class="btn btn-success btn-lg" role="button">
+                            <span class="bi bi-pencil-fill"></span>
                             <br>Valider les fiches de frais</a>
                         <a href="index.php?uc=suivreFrais&action=selectionnerFiche"
-                           class="btn btn-warning btn-lg text-white" role="button">
-                            <span class="bi bi-currency-euro"></span>
+                           class="btn btn-primary btn-lg" role="button">
+                            <span class="bi bi-card-list"></span>
                             <br>Suivre le paiement des fiches</a>
                     </div>
                 </div>

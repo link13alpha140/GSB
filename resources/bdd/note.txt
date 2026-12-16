@@ -1,4 +1,0 @@
-Corrigez lancement gsb-dev/ (ne pas avoir a rajouter un uc a la main)
-Faire en sorte d'affichez uniquement les mois avec une fiche au nom du visiteur plutôt que tout les mois
-Enlever le mois, ou état dans Suivre paiment, vu qu'il ce passe rien si on cherche par mois, ou alors réglé ça
-Un peu moins parfait, trop grosse dif entre le comptable et visiteur

@@ -27,10 +27,18 @@ if ($pdo->estPremierFraisMois($idVisiteur, $mois)) {
     $pdo->creeNouvellesLignesFrais($idVisiteur, $mois);
 }
 
+$infosFicheCourante = $pdo->getLesInfosFicheFrais($idVisiteur, $mois);
+$ficheOuverte = !is_array($infosFicheCourante) || $infosFicheCourante['idEtat'] === 'CR';
+
 switch ($action) {
     case 'saisirFrais':
         break;
     case 'validerMajFraisForfait':
+        if (!$ficheOuverte) {
+            Utilitaires::ajouterErreur('Cette fiche est clôturée et ne peut plus être modifiée.');
+            include PATH_VIEWS . 'v_erreurs.php';
+            break;
+        }
         $lesFrais = filter_input(INPUT_POST, 'lesFrais', FILTER_DEFAULT, FILTER_FORCE_ARRAY);
         $idVehicule = filter_input(INPUT_POST, 'idVehicule', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         if ($idVehicule) {
@@ -44,6 +52,11 @@ switch ($action) {
         }
         break;
     case 'validerCreationFrais':
+        if (!$ficheOuverte) {
+            Utilitaires::ajouterErreur('Cette fiche est clôturée et ne peut plus être modifiée.');
+            include PATH_VIEWS . 'v_erreurs.php';
+            break;
+        }
         $dateBrute = (string) filter_input(INPUT_POST, 'dateFrais', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $dateFrais = ($dateBrute !== '' && strpos($dateBrute, '-') !== false)
             ? Utilitaires::dateAnglaisVersFrancais($dateBrute)
@@ -59,6 +72,11 @@ switch ($action) {
         }
         break;
     case 'supprimerFrais':
+        if (!$ficheOuverte) {
+            Utilitaires::ajouterErreur('Cette fiche est clôturée et ne peut plus être modifiée.');
+            include PATH_VIEWS . 'v_erreurs.php';
+            break;
+        }
         $idFrais = filter_input(INPUT_GET, 'idFrais', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $pdo->supprimerFraisHorsForfait($idFrais);
         break;

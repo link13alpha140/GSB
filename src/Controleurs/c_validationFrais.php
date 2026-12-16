@@ -24,7 +24,6 @@ if (!$estConnecteC) {
 
 require_once PATH_VIEWS . 'v_enteteC.php';
 
-// Clôture automatique des fiches 'CR' des mois écoulés au lancement de la campagne de validation
 $moisCourant = Utilitaires::getMois(date('d/m/Y'));
 $pdo->cloturerFichesFraisAvantMois($moisCourant);
 
@@ -44,17 +43,7 @@ $messageSucces = '';
 
 switch ($action) {
     case 'selectionnerVisiteur':
-        break;
-
     case 'afficherFiche':
-        break;
-
-    case 'majVehicule':
-        $idVehicule = filter_input(INPUT_POST, 'idVehicule', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        if ($idVisiteur && $idVehicule) {
-            $pdo->majVehiculeVisiteur($idVisiteur, $idVehicule, (string) $leMois);
-            $messageSucces = 'La puissance du véhicule du visiteur a bien été mise à jour.';
-        }
         break;
 
     case 'majFraisForfait':
@@ -67,7 +56,7 @@ switch ($action) {
             $pdo->majFraisForfait($idVisiteur, $leMois, $lesFrais);
             $messageSucces = 'La modification des éléments forfaitisés a bien été prise en compte.';
         } else {
-            Utilitaires::ajouterErreur('Les valeurs des frais doivent être des entiers positifs ou nuls.');
+            Utilitaires::ajouterErreur('Les valeurs des frais doivent être numériques');
         }
         break;
 
@@ -85,31 +74,27 @@ switch ($action) {
         Utilitaires::valideInfosFrais($dateFrais, $libelle, $montant);
         if (Utilitaires::nbErreurs() === 0 && $idFrais) {
             $pdo->majFraisHorsForfait($idFrais, $libelle, $dateFrais, (float) $montant);
-            $messageSucces = 'La ligne de frais hors forfait a bien été actualisée.';
+            $messageSucces = 'La ligne de frais hors forfait a bien été modifiée.';
         }
         break;
 
     case 'refuserFraisHorsForfait':
-        $idFrais = filter_input(INPUT_POST, 'idFrais', FILTER_VALIDATE_INT);
-        if (!$idFrais) {
-            $idFrais = filter_input(INPUT_GET, 'idFrais', FILTER_VALIDATE_INT);
-        }
+        $idFrais = filter_input(INPUT_POST, 'idFrais', FILTER_VALIDATE_INT)
+            ?: filter_input(INPUT_GET, 'idFrais', FILTER_VALIDATE_INT);
         if ($idFrais) {
             $pdo->refuserFraisHorsForfait($idFrais);
-            $messageSucces = 'Le frais hors forfait a été marqué comme « REFUSE : » et exclu du remboursement.';
+            $messageSucces = 'Le frais hors forfait a été refusé.';
         }
         break;
 
     case 'reporterFraisHorsForfait':
-        $idFrais = filter_input(INPUT_POST, 'idFrais', FILTER_VALIDATE_INT);
-        if (!$idFrais) {
-            $idFrais = filter_input(INPUT_GET, 'idFrais', FILTER_VALIDATE_INT);
-        }
+        $idFrais = filter_input(INPUT_POST, 'idFrais', FILTER_VALIDATE_INT)
+            ?: filter_input(INPUT_GET, 'idFrais', FILTER_VALIDATE_INT);
         if ($idFrais) {
             $moisCible = $pdo->reporterFraisHorsForfait($idFrais);
             if ($moisCible !== null) {
                 $libMoisCible = substr($moisCible, 4, 2) . '/' . substr($moisCible, 0, 4);
-                $messageSucces = 'Le frais hors forfait a bien été reporté sur la fiche du mois ' . $libMoisCible . '.';
+                $messageSucces = 'Le frais hors forfait a été reporté sur le mois ' . $libMoisCible . '.';
             }
         }
         break;
@@ -126,9 +111,7 @@ switch ($action) {
                 Utilitaires::ajouterErreur('Seule une fiche clôturée peut être validée.');
             } else {
                 $montantCalcule = $pdo->validerFicheFrais($idVisiteur, $leMois, $nbJustificatifs);
-                $messageSucces = 'La fiche de frais du mois '
-                    . substr($leMois, 4, 2) . '/' . substr($leMois, 0, 4)
-                    . ' a bien été validée (Montant validé : '
+                $messageSucces = 'La fiche de frais a bien été validée (Montant validé : '
                     . number_format($montantCalcule, 2, ',', ' ') . ' €).';
             }
         }
@@ -136,20 +119,23 @@ switch ($action) {
 }
 
 $lesVisiteurs = $pdo->getVisiteurs();
-$lesMois = $pdo->getLesMoisValidation();
+$moisParVisiteur = $pdo->getMoisGroupesParVisiteur();
 
 $visiteurASelectionner = $idVisiteur ?: ($lesVisiteurs[0]['id'] ?? '');
+$lesMois = $moisParVisiteur[$visiteurASelectionner] ?? array();
 
-if ($leMois) {
+if ($leMois && in_array($leMois, array_column($lesMois, 'mois'), true)) {
     $moisASelectionner = $leMois;
 } else {
-    $timestampMoisPrecedent = strtotime('-1 month', strtotime(date('Y-m-01')));
-    $moisPrecedent = date('Ym', $timestampMoisPrecedent);
-    if (isset($lesMois[$moisPrecedent])) {
-        $moisASelectionner = $moisPrecedent;
-    } else {
-        $clesMois = array_keys($lesMois);
-        $moisASelectionner = $clesMois[0] ?? $moisCourant;
+    $moisASelectionner = '';
+    foreach ($lesMois as $m) {
+        if ($m['idEtat'] === 'CL') {
+            $moisASelectionner = $m['mois'];
+            break;
+        }
+    }
+    if ($moisASelectionner === '' && !empty($lesMois)) {
+        $moisASelectionner = $lesMois[0]['mois'];
     }
 }
 
@@ -162,26 +148,30 @@ if ($messageSucces !== '') {
 
 include PATH_VIEWS . 'v_listeVisiteur.php';
 
-if ($action !== 'selectionnerVisiteur' && $visiteurASelectionner !== '' && $moisASelectionner !== '') {
-    $lesInfosFicheFrais = $pdo->getLesInfosFicheFrais($visiteurASelectionner, $moisASelectionner);
-    if (!is_array($lesInfosFicheFrais)) {
+if ($action !== 'selectionnerVisiteur' && $visiteurASelectionner !== '') {
+    if ($moisASelectionner === '') {
         Utilitaires::ajouterErreur('Pas de fiche de frais pour ce visiteur ce mois');
         include PATH_VIEWS . 'v_erreurs.php';
     } else {
-        $numAnnee = substr($moisASelectionner, 0, 4);
-        $numMois = substr($moisASelectionner, 4, 2);
-        $idEtat = $lesInfosFicheFrais['idEtat'];
-        $libEtat = $lesInfosFicheFrais['libEtat'];
-        $montantValide = $lesInfosFicheFrais['montantValide'];
-        $nbJustificatifs = (int) $lesInfosFicheFrais['nbJustificatifs'];
-        $dateModif = Utilitaires::dateAnglaisVersFrancais($lesInfosFicheFrais['dateModif']);
+        $lesInfosFicheFrais = $pdo->getLesInfosFicheFrais($visiteurASelectionner, $moisASelectionner);
+        if (!is_array($lesInfosFicheFrais)) {
+            Utilitaires::ajouterErreur('Pas de fiche de frais pour ce visiteur ce mois');
+            include PATH_VIEWS . 'v_erreurs.php';
+        } else {
+            $numAnnee = substr($moisASelectionner, 0, 4);
+            $numMois = substr($moisASelectionner, 4, 2);
+            $idEtat = $lesInfosFicheFrais['idEtat'];
+            $libEtat = $lesInfosFicheFrais['libEtat'];
+            $montantValide = $lesInfosFicheFrais['montantValide'];
+            $nbJustificatifs = (int) $lesInfosFicheFrais['nbJustificatifs'];
+            $dateModif = Utilitaires::dateAnglaisVersFrancais($lesInfosFicheFrais['dateModif']);
 
-        $infosVisiteur = $pdo->getInfosCompletesVisiteur($visiteurASelectionner);
-        $lesTypesVehicules = $pdo->getLesTypesVehicules();
-        $lesFraisForfait = $pdo->getLesFraisForfait($visiteurASelectionner, $moisASelectionner);
-        $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($visiteurASelectionner, $moisASelectionner);
-        $montantEstime = $pdo->calculerMontantFiche($visiteurASelectionner, $moisASelectionner);
+            $infosVisiteur = $pdo->getInfosCompletesVisiteur($visiteurASelectionner);
+            $lesTypesVehicules = $pdo->getLesTypesVehicules();
+            $lesFraisForfait = $pdo->getLesFraisForfait($visiteurASelectionner, $moisASelectionner);
+            $lesFraisHorsForfait = $pdo->getLesFraisHorsForfait($visiteurASelectionner, $moisASelectionner);
 
-        include PATH_VIEWS . 'v_validationFrais.php';
+            include PATH_VIEWS . 'v_validationFrais.php';
+        }
     }
 }

@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Gestion de la déconnexion
+ * Gestion de la déconnexion visiteur
  *
  * PHP Version 8
  *
@@ -26,14 +26,19 @@ switch ($action) {
     case 'demandeDeconnexion':
         if (Utilitaires::estConnecte()) {
             Utilitaires::deconnecter();
+            $estConnecte = false;
+            header('Refresh: 3;URL=index.php');
+            require_once PATH_VIEWS . 'v_entete.php';
             include PATH_VIEWS . 'v_deconnexion.php';
         } else {
+            require_once PATH_VIEWS . 'v_entete.php';
             Utilitaires::ajouterErreur("Vous n'êtes pas connecté");
             include PATH_VIEWS . 'v_erreurs.php';
             include PATH_VIEWS . 'v_connexion.php';
         }
         break;
     default:
+        require_once PATH_VIEWS . 'v_entete.php';
         include PATH_VIEWS . 'v_connexion.php';
         break;
 }

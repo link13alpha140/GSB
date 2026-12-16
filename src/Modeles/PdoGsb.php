@@ -26,9 +26,26 @@ use Outils\Utilitaires;
 
 require_once __DIR__ . '/../../config/bdd.php';
 
+/**
+ * Classe d'accès aux données de l'application GSB (Singleton PDO).
+ *
+ * @category PPE
+ * @package  GSB
+ */
 class PdoGsb
 {
+    /**
+     * Instance PDO active vers la base de données MySQL.
+     *
+     * @var PDO|null
+     */
     protected $connexion;
+
+    /**
+     * Instance unique de la classe PdoGsb (Singleton).
+     *
+     * @var PdoGsb|null
+     */
     private static $instance = null;
 
     /**
@@ -101,6 +118,18 @@ class PdoGsb
             if ($colVehicule && !$colVehicule->fetch()) {
                 $this->connexion->exec(
                     "ALTER TABLE visiteur ADD COLUMN idvehicule char(6) NOT NULL DEFAULT '4CVE'"
+                );
+            }
+
+            $fkVehicule = $this->connexion->query(
+                "SELECT CONSTRAINT_NAME FROM information_schema.KEY_COLUMN_USAGE "
+                . "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'visiteur' "
+                . "AND COLUMN_NAME = 'idvehicule' AND REFERENCED_TABLE_NAME = 'typevehicule'"
+            );
+            if ($fkVehicule && !$fkVehicule->fetch()) {
+                $this->connexion->exec(
+                    'ALTER TABLE visiteur ADD CONSTRAINT visiteur_ibfk_1 '
+                    . 'FOREIGN KEY (idvehicule) REFERENCES typevehicule (id)'
                 );
             }
         } catch (\Throwable $exception) {
@@ -794,6 +823,33 @@ class PdoGsb
         }
         krsort($lesMois);
         return $lesMois;
+    }
+
+    /**
+     * Retourne la correspondance de tous les mois existants groupés par identifiant visiteur.
+     *
+     * @return array Tableau [idVisiteur => [ ['mois' => '202608', 'numAnnee' => '2026', 'numMois' => '08', 'idEtat' => 'CL'], ... ]]
+     */
+    public function getMoisGroupesParVisiteur(): array
+    {
+        $requetePrepare = $this->connexion->prepare(
+            'SELECT idvisiteur AS idVisiteur, mois, idetat AS idEtat '
+            . 'FROM fichefrais '
+            . 'ORDER BY idvisiteur ASC, mois DESC'
+        );
+        $requetePrepare->execute();
+        $resultat = array();
+        while ($ligne = $requetePrepare->fetch(PDO::FETCH_ASSOC)) {
+            $idVis = $ligne['idVisiteur'];
+            $mois = $ligne['mois'];
+            $resultat[$idVis][] = array(
+                'mois' => $mois,
+                'numAnnee' => substr($mois, 0, 4),
+                'numMois' => substr($mois, 4, 2),
+                'idEtat' => $ligne['idEtat']
+            );
+        }
+        return $resultat;
     }
 
     /**

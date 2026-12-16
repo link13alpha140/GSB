@@ -16,87 +16,147 @@
  */
 
 ?>
-<h2>Validation des fiches de frais</h2>
-<div class="card border-primary mb-4">
-    <div class="card-header bg-primary text-white border-primary">
-        <span class="bi bi-person-check-fill me-2"></span>Sélection du visiteur et du mois à contrôler
-    </div>
-    <div class="card-body">
-        <form action="index.php?uc=validationFrais&action=afficherFiche" method="post" id="formChoixValidation">
-            <div class="row g-3 align-items-end">
-                <div class="col-md-3">
-                    <label for="filtreVisiteur" class="form-label fw-bold">Rechercher un nom :</label>
-                    <div class="input-group">
-                        <span class="input-group-text"><i class="bi bi-search"></i></span>
-                        <input type="text" id="filtreVisiteur" class="form-control"
-                               placeholder="Taper un nom ou prénom..." autocomplete="off">
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <label for="lstVisiteurs" class="form-label fw-bold">Choisir le visiteur :</label>
-                    <select id="lstVisiteurs" name="lstVisiteurs" class="form-select" required>
-                        <?php foreach ($lesVisiteurs as $unVisiteur) {
-                            $id = $unVisiteur['id'];
-                            $nom = $unVisiteur['nom'];
-                            $prenom = $unVisiteur['prenom'];
-                            $selected = ($id === $visiteurASelectionner) ? 'selected' : '';
-                            ?>
-                            <option value="<?= htmlspecialchars($id) ?>" <?= $selected ?>>
-                                <?= htmlspecialchars($nom . ' ' . $prenom) ?>
-                            </option>
-                        <?php } ?>
-                    </select>
-                </div>
-                <div class="col-md-3">
-                    <label for="lstMois" accesskey="n" class="form-label fw-bold">Mois :</label>
-                    <select id="lstMois" name="lstMois" class="form-select" required>
-                        <?php foreach ($lesMois as $unMois) {
+<h2>Valider une fiche de frais</h2>
+<form action="index.php?uc=validationFrais&action=afficherFiche" method="post" role="form">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="mb-3">
+                <label for="filtreVisiteur" class="form-label fw-bold">Rechercher un visiteur : </label>
+                <input type="text" id="filtreVisiteur" class="form-control mb-2"
+                       placeholder="Saisir un nom..." autocomplete="off">
+                <label for="lstVisiteurs" class="form-label fw-bold">Choisir le visiteur : </label>
+                <select id="lstVisiteurs" name="lstVisiteurs" class="form-select">
+                    <?php foreach ($lesVisiteurs as $unVisiteur) {
+                        $id = $unVisiteur['id'];
+                        $nom = $unVisiteur['nom'];
+                        $prenom = $unVisiteur['prenom'];
+                        $selected = ($id == $visiteurASelectionner) ? 'selected' : '';
+                        ?>
+                        <option value="<?= htmlspecialchars($id) ?>" <?= $selected ?>>
+                            <?= htmlspecialchars($nom . ' ' . $prenom) ?>
+                        </option>
+                    <?php } ?>
+                </select>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="mb-3">
+                <label for="lstMois" accesskey="n" class="form-label fw-bold">Mois : </label>
+                <select id="lstMois" name="lstMois" class="form-select">
+                    <?php if (empty($lesMois)) { ?>
+                        <option value="">Aucune fiche disponible</option>
+                    <?php } else {
+                        foreach ($lesMois as $unMois) {
                             $mois = $unMois['mois'];
                             $libMois = $unMois['numMois'] . '/' . $unMois['numAnnee'];
-                            $selected = ($mois === $moisASelectionner) ? 'selected' : '';
+                            $selected = ($mois == $moisASelectionner) ? 'selected' : '';
                             ?>
                             <option value="<?= htmlspecialchars($mois) ?>" <?= $selected ?>>
                                 <?= htmlspecialchars($libMois) ?>
                             </option>
-                        <?php } ?>
-                    </select>
-                </div>
-                <div class="col-md-2">
-                    <button id="ok" type="submit" class="btn btn-primary text-white w-100">
-                        <span class="bi bi-eye-fill me-1"></span>Afficher
-                    </button>
-                </div>
+                        <?php }
+                    } ?>
+                </select>
             </div>
-        </form>
+            <input id="ok" type="submit" value="Valider" class="btn btn-success" role="button">
+            <input id="annuler" type="reset" value="Effacer" class="btn btn-danger" role="button">
+        </div>
     </div>
-</div>
+</form>
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    const moisParVisiteur = <?= json_encode($moisParVisiteur, JSON_UNESCAPED_UNICODE) ?>;
     const champFiltre = document.getElementById('filtreVisiteur');
     const selectVisiteur = document.getElementById('lstVisiteurs');
-    if (!champFiltre || !selectVisiteur) {
+    const selectMois = document.getElementById('lstMois');
+
+    if (!selectVisiteur || !selectMois) {
         return;
     }
+
     const toutesLesOptions = Array.from(selectVisiteur.options).map(function (opt) {
         return { value: opt.value, text: opt.text };
     });
+    const visiteurInitial = selectVisiteur.value;
+    const moisInitial = selectMois.value;
 
-    champFiltre.addEventListener('input', function () {
-        const recherche = champFiltre.value.trim().toLowerCase();
-        const valeurActuelle = selectVisiteur.value;
-        selectVisiteur.innerHTML = '';
+    function majListeMois(idVisiteur) {
+        const liste = moisParVisiteur[idVisiteur] || [];
+        selectMois.innerHTML = '';
 
-        toutesLesOptions.forEach(function (item) {
-            if (recherche === '' || item.text.toLowerCase().indexOf(recherche) !== -1) {
-                const option = document.createElement('option');
-                option.value = item.value;
-                option.textContent = item.text;
-                if (item.value === valeurActuelle) {
-                    option.selected = true;
+        if (liste.length === 0) {
+            const optVide = document.createElement('option');
+            optVide.value = '';
+            optVide.textContent = 'Aucune fiche disponible';
+            selectMois.appendChild(optVide);
+            return;
+        }
+
+        let moisParDefaut = liste[0].mois;
+        for (let i = 0; i < liste.length; i++) {
+            if (liste[i].idEtat === 'CL') {
+                moisParDefaut = liste[i].mois;
+                break;
+            }
+        }
+
+        liste.forEach(function (item) {
+            const opt = document.createElement('option');
+            opt.value = item.mois;
+            opt.textContent = item.numMois + '/' + item.numAnnee;
+            if (item.mois === moisParDefaut) {
+                opt.selected = true;
+            }
+            selectMois.appendChild(opt);
+        });
+    }
+
+    selectVisiteur.addEventListener('change', function () {
+        majListeMois(selectVisiteur.value);
+    });
+
+    if (champFiltre) {
+        champFiltre.addEventListener('input', function () {
+            const recherche = champFiltre.value.trim().toLowerCase();
+            const ancienVisiteur = selectVisiteur.value;
+            selectVisiteur.innerHTML = '';
+
+            toutesLesOptions.forEach(function (item) {
+                if (recherche === '' || item.text.toLowerCase().indexOf(recherche) !== -1) {
+                    const option = document.createElement('option');
+                    option.value = item.value;
+                    option.textContent = item.text;
+                    if (item.value === ancienVisiteur) {
+                        option.selected = true;
+                    }
+                    selectVisiteur.appendChild(option);
                 }
-                selectVisiteur.appendChild(option);
+            });
+
+            if (selectVisiteur.value !== ancienVisiteur) {
+                majListeMois(selectVisiteur.value);
             }
         });
-    });
+    }
+
+    if (selectVisiteur.form) {
+        selectVisiteur.form.addEventListener('reset', function () {
+            setTimeout(function () {
+                selectVisiteur.innerHTML = '';
+                toutesLesOptions.forEach(function (item) {
+                    const option = document.createElement('option');
+                    option.value = item.value;
+                    option.textContent = item.text;
+                    option.selected = (item.value === visiteurInitial);
+                    selectVisiteur.appendChild(option);
+                });
+                majListeMois(visiteurInitial);
+                if (moisInitial) {
+                    selectMois.value = moisInitial;
+                }
+            }, 0);
+        });
+    }
 });
 </script>
