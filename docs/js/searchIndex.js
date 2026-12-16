@@ -101,20 +101,85 @@ Search.appendIndex(
             "summary": "",
             "url": "namespaces/default.html#constant_PATH_CTRLS"
         },                {
+            "fqsen": "\\getLesVisiteur\u0028\u0029",
+            "name": "getLesVisiteur",
+            "summary": "",
+            "url": "namespaces/default.html#function_getLesVisiteur"
+        },                {
+            "fqsen": "\\getLescomptable\u0028\u0029",
+            "name": "getLescomptable",
+            "summary": "",
+            "url": "namespaces/default.html#function_getLescomptable"
+        },                {
+            "fqsen": "\\Outils\\PdfGsb",
+            "name": "PdfGsb",
+            "summary": "G\u00E9n\u00E9rateur\u0020et\u0020gestionnaire\u0020de\u0020cache\u0020PDF\u0020pour\u0020les\u0020\u00E9tats\u0020de\u0020frais\u0020rembours\u00E9s\u0020\u0028T\u00E2ches\u00207\u0020et\u00208\u0029.",
+            "url": "classes/Outils-PdfGsb.html"
+        },                {
+            "fqsen": "\\Outils\\PdfGsb\u003A\u003AgetDossierCache\u0028\u0029",
+            "name": "getDossierCache",
+            "summary": "Retourne\u0020le\u0020chemin\u0020absolu\u0020du\u0020r\u00E9pertoire\u0020de\u0020stockage\u0020des\u0020PDF\u0020mis\u0020en\u0020cache.",
+            "url": "classes/Outils-PdfGsb.html#method_getDossierCache"
+        },                {
+            "fqsen": "\\Outils\\PdfGsb\u003A\u003AgetCheminCache\u0028\u0029",
+            "name": "getCheminCache",
+            "summary": "Construit\u0020le\u0020chemin\u0020du\u0020fichier\u0020PDF\u0020en\u0020cache\u0020pour\u0020un\u0020visiteur\u0020et\u0020un\u0020mois\u0020donn\u00E9s.",
+            "url": "classes/Outils-PdfGsb.html#method_getCheminCache"
+        },                {
+            "fqsen": "\\Outils\\PdfGsb\u003A\u003AinvaliderCache\u0028\u0029",
+            "name": "invaliderCache",
+            "summary": "Supprime\u0020le\u0020PDF\u0020mis\u0020en\u0020cache\u0020lorsqu\u0027une\u0020fiche\u0020de\u0020frais\u0020est\u0020modifi\u00E9e,\npour\u0020garantir\u0020la\u0020coh\u00E9rence\u0020des\u0020donn\u00E9es\u0020tout\u0020en\u0020\u00E9vitant\u0020toute\u0020r\u00E9g\u00E9n\u00E9ration\u0020inutile.",
+            "url": "classes/Outils-PdfGsb.html#method_invaliderCache"
+        },                {
+            "fqsen": "\\Outils\\PdfGsb\u003A\u003AencoderTexte\u0028\u0029",
+            "name": "encoderTexte",
+            "summary": "Convertit\u0020une\u0020cha\u00EEne\u0020UTF\u002D8\u0020en\u0020encodage\u0020Windows\u002D1252\u0020attendu\u0020par\u0020les\u0020polices\u0020natives\u0020FPDF.",
+            "url": "classes/Outils-PdfGsb.html#method_encoderTexte"
+        },                {
+            "fqsen": "\\Outils\\PdfGsb\u003A\u003AformaterMontant\u0028\u0029",
+            "name": "formaterMontant",
+            "summary": "Formate\u0020un\u0020montant\u0020mon\u00E9taire\u0020avec\u00202\u0020d\u00E9cimales\u0020et\u0020le\u0020symbole\u0020euro.",
+            "url": "classes/Outils-PdfGsb.html#method_formaterMontant"
+        },                {
+            "fqsen": "\\Outils\\PdfGsb\u003A\u003AobtenirOuGenererPdf\u0028\u0029",
+            "name": "obtenirOuGenererPdf",
+            "summary": "Retourne\u0020le\u0020chemin\u0020du\u0020fichier\u0020PDF\u0020de\u0020la\u0020fiche\u0020de\u0020frais\u0020\u003A\n\u002D\u0020s\u0027il\u0020existe\u0020d\u00E9j\u00E0\u0020en\u0020cache\u0020\u0028T\u00E2che\u00208\u0020Green\u002DIT\u0029,\u0020le\u0020retourne\u0020imm\u00E9diatement\u0020sans\u0020aucun\u0020recalcul\u0020\u003B\n\u002D\u0020sinon,\u0020le\u0020g\u00E9n\u00E8re\u0020une\u0020unique\u0020fois\u0020avec\u0020FPDF\u0020et\u0020l\u0027enregistre\u0020sur\u0020disque\u0020\u0028T\u00E2che\u00207\u0029.",
+            "url": "classes/Outils-PdfGsb.html#method_obtenirOuGenererPdf"
+        },                {
+            "fqsen": "\\Outils\\PdfGsb\u003A\u003AenvoyerPdfFicheFrais\u0028\u0029",
+            "name": "envoyerPdfFicheFrais",
+            "summary": "Envoie\u0020le\u0020fichier\u0020PDF\u0020\u0028depuis\u0020le\u0020cache\u0020disque\u0020ou\u0020apr\u00E8s\u0020premi\u00E8re\u0020g\u00E9n\u00E9ration\u0029\u0020au\u0020navigateur\u0020HTTP.",
+            "url": "classes/Outils-PdfGsb.html#method_envoyerPdfFicheFrais"
+        },                {
             "fqsen": "\\Outils\\Utilitaires",
             "name": "Utilitaires",
-            "summary": "",
+            "summary": "Classe\u0020abstraite\u0020regroupant\u0020les\u0020fonctions\u0020utilitaires\u0020m\u00E9tier\u0020et\u0020de\u0020session\u0020de\u0020GSB.",
             "url": "classes/Outils-Utilitaires.html"
         },                {
             "fqsen": "\\Outils\\Utilitaires\u003A\u003AestConnecte\u0028\u0029",
             "name": "estConnecte",
-            "summary": "Teste\u0020si\u0020un\u0020quelconque\u0020visiteur\u0020est\u0020connect\u00E9",
+            "summary": "Teste\u0020si\u0020un\u0020quelconque\u0020visiteur\u0020est\u0020connect\u00E9\u0020\u0028authentifi\u00E9\u0020\u002B\u0020A2F\u0020valid\u00E9\u0029",
             "url": "classes/Outils-Utilitaires.html#method_estConnecte"
+        },                {
+            "fqsen": "\\Outils\\Utilitaires\u003A\u003AestConnecteC\u0028\u0029",
+            "name": "estConnecteC",
+            "summary": "Teste\u0020si\u0020un\u0020quelconque\u0020comptable\u0020est\u0020connect\u00E9\u0020\u0028authentifi\u00E9\u0020\u002B\u0020A2F\u0020valid\u00E9\u0029",
+            "url": "classes/Outils-Utilitaires.html#method_estConnecteC"
+        },                {
+            "fqsen": "\\Outils\\Utilitaires\u003A\u003AconnecterA2f\u0028\u0029",
+            "name": "connecterA2f",
+            "summary": "Valide\u0020la\u0020seconde\u0020\u00E9tape\u0020d\u0027authentification\u0020A2F\u0020en\u0020session",
+            "url": "classes/Outils-Utilitaires.html#method_connecterA2f"
         },                {
             "fqsen": "\\Outils\\Utilitaires\u003A\u003Aconnecter\u0028\u0029",
             "name": "connecter",
             "summary": "Enregistre\u0020dans\u0020une\u0020variable\u0020session\u0020les\u0020infos\u0020d\u0027un\u0020visiteur",
             "url": "classes/Outils-Utilitaires.html#method_connecter"
+        },                {
+            "fqsen": "\\Outils\\Utilitaires\u003A\u003AconnecterC\u0028\u0029",
+            "name": "connecterC",
+            "summary": "Enregistre\u0020dans\u0020une\u0020variable\u0020session\u0020les\u0020infos\u0020d\u0027un\u0020comptable",
+            "url": "classes/Outils-Utilitaires.html#method_connecterC"
         },                {
             "fqsen": "\\Outils\\Utilitaires\u003A\u003Adeconnecter\u0028\u0029",
             "name": "deconnecter",
@@ -123,18 +188,38 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Outils\\Utilitaires\u003A\u003AdateFrancaisVersAnglais\u0028\u0029",
             "name": "dateFrancaisVersAnglais",
-            "summary": "Transforme\u0020une\u0020date\u0020au\u0020format\u0020fran\u00E7ais\u0020jj\/mm\/aaaa\u0020vers\u0020le\u0020format\u0020anglais\naaaa\u002Dmm\u002Djj",
+            "summary": "Transforme\u0020une\u0020date\u0020au\u0020format\u0020fran\u00E7ais\u0020jj\/mm\/aaaa\u0020vers\u0020le\u0020format\u0020anglais\u0020aaaa\u002Dmm\u002Djj",
             "url": "classes/Outils-Utilitaires.html#method_dateFrancaisVersAnglais"
         },                {
             "fqsen": "\\Outils\\Utilitaires\u003A\u003AdateAnglaisVersFrancais\u0028\u0029",
             "name": "dateAnglaisVersFrancais",
-            "summary": "Transforme\u0020une\u0020date\u0020au\u0020format\u0020format\u0020anglais\u0020aaaa\u002Dmm\u002Djj\u0020vers\u0020le\u0020format\nfran\u00E7ais\u0020jj\/mm\/aaaa",
+            "summary": "Transforme\u0020une\u0020date\u0020au\u0020format\u0020anglais\u0020aaaa\u002Dmm\u002Djj\u0020vers\u0020le\u0020format\u0020fran\u00E7ais\u0020jj\/mm\/aaaa",
             "url": "classes/Outils-Utilitaires.html#method_dateAnglaisVersFrancais"
         },                {
             "fqsen": "\\Outils\\Utilitaires\u003A\u003AgetMois\u0028\u0029",
             "name": "getMois",
             "summary": "Retourne\u0020le\u0020mois\u0020au\u0020format\u0020aaaamm\u0020selon\u0020le\u0020jour\u0020dans\u0020le\u0020mois",
             "url": "classes/Outils-Utilitaires.html#method_getMois"
+        },                {
+            "fqsen": "\\Outils\\Utilitaires\u003A\u003AgetMoisSuivant\u0028\u0029",
+            "name": "getMoisSuivant",
+            "summary": "Retourne\u0020le\u0020mois\u0020suivant\u0020au\u0020format\u0020aaaamm",
+            "url": "classes/Outils-Utilitaires.html#method_getMoisSuivant"
+        },                {
+            "fqsen": "\\Outils\\Utilitaires\u003A\u003AgetLesDouzeDerniersMois\u0028\u0029",
+            "name": "getLesDouzeDerniersMois",
+            "summary": "Retourne\u0020les\u002012\u0020derniers\u0020mois\u0020\u00E0\u0020partir\u0020de\u0020la\u0020date\u0020du\u0020jour\u0020\u0028format\u0020aaaamm,\u0020numAnnee,\u0020numMois\u0029",
+            "url": "classes/Outils-Utilitaires.html#method_getLesDouzeDerniersMois"
+        },                {
+            "fqsen": "\\Outils\\Utilitaires\u003A\u003AgetLibelleMois\u0028\u0029",
+            "name": "getLibelleMois",
+            "summary": "Retourne\u0020le\u0020nom\u0020fran\u00E7ais\u0020d\u0027un\u0020mois\u0020\u002801..12\u0029\u0020et\u0020son\u0020ann\u00E9e\u0020\u00E0\u0020partir\u0020d\u0027un\u0020code\u0020aaaamm",
+            "url": "classes/Outils-Utilitaires.html#method_getLibelleMois"
+        },                {
+            "fqsen": "\\Outils\\Utilitaires\u003A\u003AestFraisRefuse\u0028\u0029",
+            "name": "estFraisRefuse",
+            "summary": "Indique\u0020si\u0020le\u0020libell\u00E9\u0020d\u0027un\u0020frais\u0020hors\u0020forfait\u0020correspond\u0020\u00E0\u0020un\u0020frais\u0020refus\u00E9",
+            "url": "classes/Outils-Utilitaires.html#method_estFraisRefuse"
         },                {
             "fqsen": "\\Outils\\Utilitaires\u003A\u003AestEntierPositif\u0028\u0029",
             "name": "estEntierPositif",
@@ -158,12 +243,12 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Outils\\Utilitaires\u003A\u003AlesQteFraisValides\u0028\u0029",
             "name": "lesQteFraisValides",
-            "summary": "V\u00E9rifie\u0020que\u0020le\u0020tableau\u0020de\u0020frais\u0020ne\u0020contient\u0020que\u0020des\u0020valeurs\u0020num\u00E9riques",
+            "summary": "V\u00E9rifie\u0020que\u0020le\u0020tableau\u0020de\u0020frais\u0020ne\u0020contient\u0020que\u0020des\u0020valeurs\u0020num\u00E9riques\u0020enti\u00E8res",
             "url": "classes/Outils-Utilitaires.html#method_lesQteFraisValides"
         },                {
             "fqsen": "\\Outils\\Utilitaires\u003A\u003AvalideInfosFrais\u0028\u0029",
             "name": "valideInfosFrais",
-            "summary": "V\u00E9rifie\u0020la\u0020validit\u00E9\u0020des\u0020trois\u0020arguments\u0020\u003A\u0020la\u0020date,\u0020le\u0020libell\u00E9\u0020du\u0020frais\net\u0020le\u0020montant",
+            "summary": "V\u00E9rifie\u0020la\u0020validit\u00E9\u0020des\u0020trois\u0020arguments\u0020\u003A\u0020la\u0020date,\u0020le\u0020libell\u00E9\u0020du\u0020frais\u0020et\u0020le\u0020montant",
             "url": "classes/Outils-Utilitaires.html#method_valideInfosFrais"
         },                {
             "fqsen": "\\Outils\\Utilitaires\u003A\u003AajouterErreur\u0028\u0029",
@@ -173,97 +258,187 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Outils\\Utilitaires\u003A\u003AnbErreurs\u0028\u0029",
             "name": "nbErreurs",
-            "summary": "Retoune\u0020le\u0020nombre\u0020de\u0020lignes\u0020du\u0020tableau\u0020des\u0020erreurs",
+            "summary": "Retourne\u0020le\u0020nombre\u0020de\u0020lignes\u0020du\u0020tableau\u0020des\u0020erreurs",
             "url": "classes/Outils-Utilitaires.html#method_nbErreurs"
         },                {
             "fqsen": "\\Modeles\\PdoGsb",
             "name": "PdoGsb",
-            "summary": "",
+            "summary": "Classe\u0020d\u0027acc\u00E8s\u0020aux\u0020donn\u00E9es\u0020de\u0020l\u0027application\u0020GSB\u0020\u0028Singleton\u0020PDO\u0029.",
             "url": "classes/Modeles-PdoGsb.html"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003A__construct\u0028\u0029",
             "name": "__construct",
-            "summary": "Constructeur\u0020priv\u00E9,\u0020cr\u00E9e\u0020l\u0027instance\u0020de\u0020PDO\u0020qui\u0020sera\u0020sollicit\u00E9e\npour\u0020toutes\u0020les\u0020m\u00E9thodes\u0020de\u0020la\u0020classe",
+            "summary": "Constructeur\u0020priv\u00E9,\u0020cr\u00E9e\u0020l\u0027instance\u0020de\u0020PDO\u0020qui\u0020sera\u0020sollicit\u00E9e\npour\u0020toutes\u0020les\u0020m\u00E9thodes\u0020de\u0020la\u0020classe\u0020et\u0020v\u00E9rifie\u0020les\u0020r\u00E9f\u00E9rentiels\u0020requis.",
             "url": "classes/Modeles-PdoGsb.html#method___construct"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003A__destruct\u0028\u0029",
             "name": "__destruct",
-            "summary": "M\u00E9thode\u0020destructeur\u0020appel\u00E9e\u0020d\u00E8s\u0020qu\u0027il\u0020n\u0027y\u0020a\u0020plus\u0020de\u0020r\u00E9f\u00E9rence\u0020sur\u0020un\nobjet\u0020donn\u00E9,\u0020ou\u0020dans\u0020n\u0027importe\u0020quel\u0020ordre\u0020pendant\u0020la\u0020s\u00E9quence\u0020d\u0027arr\u00EAt.",
+            "summary": "M\u00E9thode\u0020destructeur\u0020appel\u00E9e\u0020d\u00E8s\u0020qu\u0027il\u0020n\u0027y\u0020a\u0020plus\u0020de\u0020r\u00E9f\u00E9rence\u0020sur\u0020l\u0027objet.",
             "url": "classes/Modeles-PdoGsb.html#method___destruct"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetPdoGsb\u0028\u0029",
             "name": "getPdoGsb",
-            "summary": "Fonction\u0020statique\u0020qui\u0020cr\u00E9e\u0020l\u0027unique\u0020instance\u0020de\u0020la\u0020classe\nAppel\u0020\u003A\u0020\u0024instancePdoGsb\u0020\u003D\u0020PdoGsb\u003A\u003AgetPdoGsb\u0028\u0029\u003B",
+            "summary": "Fonction\u0020statique\u0020qui\u0020cr\u00E9e\u0020l\u0027unique\u0020instance\u0020de\u0020la\u0020classe\u0020\u0028Singleton\u0029.",
             "url": "classes/Modeles-PdoGsb.html#method_getPdoGsb"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AinitialiserReferentielsMetier\u0028\u0029",
+            "name": "initialiserReferentielsMetier",
+            "summary": "Garantit\u0020de\u0020fa\u00E7on\u0020non\u0020destructive\u0020la\u0020pr\u00E9sence\u0020de\u0020l\u0027\u00E9tat\u0020\u0027MP\u0027\u0020\u0028Mise\u0020en\u0020paiement\u0029\net\u0020du\u0020r\u00E9f\u00E9rentiel\u0020de\u0020bar\u00E8me\u0020kilom\u00E9trique\u0020par\u0020type\u0020de\u0020v\u00E9hicule\u0020\u0028T\u00E2ches\u00202\u0020et\u00206\u0029.",
+            "url": "classes/Modeles-PdoGsb.html#method_initialiserReferentielsMetier"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AinvaliderCachePdf\u0028\u0029",
+            "name": "invaliderCachePdf",
+            "summary": "Invalide\u0020le\u0020fichier\u0020PDF\u0020en\u0020cache\u0020d\u0027une\u0020fiche\u0020de\u0020frais\u0020lorsqu\u0027elle\u0020est\u0020modifi\u00E9e\u0020\u0028T\u00E2che\u00208\u0020Green\u002DIT\u0029.",
+            "url": "classes/Modeles-PdoGsb.html#method_invaliderCachePdf"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetInfosVisiteur\u0028\u0029",
             "name": "getInfosVisiteur",
-            "summary": "Retourne\u0020les\u0020informations\u0020d\u0027un\u0020visiteur",
+            "summary": "Retourne\u0020les\u0020informations\u0020d\u0027un\u0020utilisateur\u0020\u0028visiteur\u0020ou\u0020comptable\u0029\u0020\u00E0\u0020partir\u0020de\u0020son\u0020login.",
             "url": "classes/Modeles-PdoGsb.html#method_getInfosVisiteur"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetMdpVisiteur\u0028\u0029",
+            "name": "getMdpVisiteur",
+            "summary": "R\u00E9cup\u00E8re\u0020le\u0020mot\u0020de\u0020passe\u0020hach\u00E9\u0020d\u0027un\u0020compte\u0020\u0028visiteur\u0020ou\u0020comptable\u0029.",
+            "url": "classes/Modeles-PdoGsb.html#method_getMdpVisiteur"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AsetCodeA2f\u0028\u0029",
+            "name": "setCodeA2f",
+            "summary": "Enregistre\u0020le\u0020code\u0020A2F\u0020d\u0027un\u0020visiteur.",
+            "url": "classes/Modeles-PdoGsb.html#method_setCodeA2f"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AsetCodeA2fC\u0028\u0029",
+            "name": "setCodeA2fC",
+            "summary": "Enregistre\u0020le\u0020code\u0020A2F\u0020d\u0027un\u0020comptable.",
+            "url": "classes/Modeles-PdoGsb.html#method_setCodeA2fC"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetCodeVisiteur\u0028\u0029",
+            "name": "getCodeVisiteur",
+            "summary": "R\u00E9cup\u00E8re\u0020le\u0020code\u0020A2F\u0020d\u0027un\u0020visiteur.",
+            "url": "classes/Modeles-PdoGsb.html#method_getCodeVisiteur"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetCodeComptable\u0028\u0029",
+            "name": "getCodeComptable",
+            "summary": "R\u00E9cup\u00E8re\u0020le\u0020code\u0020A2F\u0020d\u0027un\u0020comptable.",
+            "url": "classes/Modeles-PdoGsb.html#method_getCodeComptable"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetInfosCompletesVisiteur\u0028\u0029",
+            "name": "getInfosCompletesVisiteur",
+            "summary": "Retourne\u0020les\u0020informations\u0020compl\u00E8tes\u0020d\u0027un\u0020visiteur\u0020\u0028identit\u00E9,\u0020adresse\u0020et\u0020bar\u00E8me\u0020v\u00E9hicule\u0029.",
+            "url": "classes/Modeles-PdoGsb.html#method_getInfosCompletesVisiteur"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetLesTypesVehicules\u0028\u0029",
+            "name": "getLesTypesVehicules",
+            "summary": "Retourne\u0020l\u0027ensemble\u0020des\u0020cat\u00E9gories\u0020de\u0020v\u00E9hicules\u0020et\u0020leurs\u0020tarifs\u0020kilom\u00E9triques\u0020\u0028T\u00E2che\u00206\u0029.",
+            "url": "classes/Modeles-PdoGsb.html#method_getLesTypesVehicules"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AmajVehiculeVisiteur\u0028\u0029",
+            "name": "majVehiculeVisiteur",
+            "summary": "Met\u0020\u00E0\u0020jour\u0020le\u0020type\u0020de\u0020v\u00E9hicule\u0020associ\u00E9\u0020\u00E0\u0020un\u0020visiteur\u0020\u0028T\u00E2che\u00206\u0029.",
+            "url": "classes/Modeles-PdoGsb.html#method_majVehiculeVisiteur"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetLesFraisHorsForfait\u0028\u0029",
             "name": "getLesFraisHorsForfait",
             "summary": "Retourne\u0020sous\u0020forme\u0020d\u0027un\u0020tableau\u0020associatif\u0020toutes\u0020les\u0020lignes\u0020de\u0020frais\nhors\u0020forfait\u0020concern\u00E9es\u0020par\u0020les\u0020deux\u0020arguments.",
             "url": "classes/Modeles-PdoGsb.html#method_getLesFraisHorsForfait"
         },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetUnFraisHorsForfait\u0028\u0029",
+            "name": "getUnFraisHorsForfait",
+            "summary": "Retourne\u0020une\u0020ligne\u0020de\u0020frais\u0020hors\u0020forfait\u0020par\u0020son\u0020identifiant.",
+            "url": "classes/Modeles-PdoGsb.html#method_getUnFraisHorsForfait"
+        },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetNbjustificatifs\u0028\u0029",
             "name": "getNbjustificatifs",
-            "summary": "Retourne\u0020le\u0020nombre\u0020de\u0020justificatif\u0020d\u0027un\u0020visiteur\u0020pour\u0020un\u0020mois\u0020donn\u00E9",
+            "summary": "Retourne\u0020le\u0020nombre\u0020de\u0020justificatifs\u0020d\u0027un\u0020visiteur\u0020pour\u0020un\u0020mois\u0020donn\u00E9.",
             "url": "classes/Modeles-PdoGsb.html#method_getNbjustificatifs"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetLesFraisForfait\u0028\u0029",
             "name": "getLesFraisForfait",
-            "summary": "Retourne\u0020sous\u0020forme\u0020d\u0027un\u0020tableau\u0020associatif\u0020toutes\u0020les\u0020lignes\u0020de\u0020frais\nau\u0020forfait\u0020concern\u00E9es\u0020par\u0020les\u0020deux\u0020arguments",
+            "summary": "Retourne\u0020toutes\u0020les\u0020lignes\u0020de\u0020frais\u0020au\u0020forfait\u0020d\u0027un\u0020visiteur\u0020pour\u0020un\u0020mois\u0020donn\u00E9,\nen\u0020appliquant\u0020dynamiquement\u0020le\u0020tarif\u0020kilom\u00E9trique\u0020li\u00E9\u0020\u00E0\u0020la\u0020puissance\u0020de\u0020son\u0020v\u00E9hicule\u0020\u0028T\u00E2che\u00206\u0029.",
             "url": "classes/Modeles-PdoGsb.html#method_getLesFraisForfait"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetLesIdFrais\u0028\u0029",
             "name": "getLesIdFrais",
-            "summary": "Retourne\u0020tous\u0020les\u0020id\u0020de\u0020la\u0020table\u0020FraisForfait",
+            "summary": "Retourne\u0020tous\u0020les\u0020id\u0020de\u0020la\u0020table\u0020FraisForfait.",
             "url": "classes/Modeles-PdoGsb.html#method_getLesIdFrais"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AmajFraisForfait\u0028\u0029",
             "name": "majFraisForfait",
-            "summary": "Met\u0020\u00E0\u0020jour\u0020la\u0020table\u0020ligneFraisForfait\nMet\u0020\u00E0\u0020jour\u0020la\u0020table\u0020ligneFraisForfait\u0020pour\u0020un\u0020visiteur\u0020et\nun\u0020mois\u0020donn\u00E9\u0020en\u0020enregistrant\u0020les\u0020nouveaux\u0020montants",
+            "summary": "Met\u0020\u00E0\u0020jour\u0020la\u0020table\u0020ligneFraisForfait\u0020pour\u0020un\u0020visiteur\u0020et\u0020un\u0020mois\u0020donn\u00E9s.",
             "url": "classes/Modeles-PdoGsb.html#method_majFraisForfait"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AmajNbJustificatifs\u0028\u0029",
             "name": "majNbJustificatifs",
-            "summary": "Met\u0020\u00E0\u0020jour\u0020le\u0020nombre\u0020de\u0020justificatifs\u0020de\u0020la\u0020table\u0020ficheFrais\npour\u0020le\u0020mois\u0020et\u0020le\u0020visiteur\u0020concern\u00E9",
+            "summary": "Met\u0020\u00E0\u0020jour\u0020le\u0020nombre\u0020de\u0020justificatifs\u0020de\u0020la\u0020table\u0020ficheFrais.",
             "url": "classes/Modeles-PdoGsb.html#method_majNbJustificatifs"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AestPremierFraisMois\u0028\u0029",
             "name": "estPremierFraisMois",
-            "summary": "Teste\u0020si\u0020un\u0020visiteur\u0020poss\u00E8de\u0020une\u0020fiche\u0020de\u0020frais\u0020pour\u0020le\u0020mois\u0020pass\u00E9\u0020en\u0020argument",
+            "summary": "Teste\u0020si\u0020un\u0020visiteur\u0020ne\u0020poss\u00E8de\u0020pas\u0020encore\u0020de\u0020fiche\u0020de\u0020frais\u0020pour\u0020le\u0020mois\u0020pass\u00E9\u0020en\u0020argument.",
             "url": "classes/Modeles-PdoGsb.html#method_estPremierFraisMois"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AdernierMoisSaisi\u0028\u0029",
             "name": "dernierMoisSaisi",
-            "summary": "Retourne\u0020le\u0020dernier\u0020mois\u0020en\u0020cours\u0020d\u0027un\u0020visiteur",
+            "summary": "Retourne\u0020le\u0020dernier\u0020mois\u0020en\u0020cours\u0020d\u0027un\u0020visiteur.",
             "url": "classes/Modeles-PdoGsb.html#method_dernierMoisSaisi"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AcreeFicheFraisInitiale\u0028\u0029",
+            "name": "creeFicheFraisInitiale",
+            "summary": "Cr\u00E9e\u0020une\u0020fiche\u0020de\u0020frais\u0020vierge\u0020\u00E0\u0020l\u0027\u00E9tat\u0020\u0027CR\u0027\u0020et\u0020ses\u0020lignes\u0020forfaitis\u00E9es\u0020\u00E0\u00200\u0020sans\u0020modifier\u0020d\u0027autre\u0020fiche.",
+            "url": "classes/Modeles-PdoGsb.html#method_creeFicheFraisInitiale"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AcreeNouvellesLignesFrais\u0028\u0029",
             "name": "creeNouvellesLignesFrais",
-            "summary": "Cr\u00E9e\u0020une\u0020nouvelle\u0020fiche\u0020de\u0020frais\u0020et\u0020les\u0020lignes\u0020de\u0020frais\u0020au\u0020forfait\npour\u0020un\u0020visiteur\u0020et\u0020un\u0020mois\u0020donn\u00E9s",
+            "summary": "Cr\u00E9e\u0020une\u0020nouvelle\u0020fiche\u0020de\u0020frais\u0020lors\u0020de\u0020la\u0020premi\u00E8re\u0020saisie\u0020mensuelle\u0020du\u0020visiteur,\nen\u0020cl\u00F4turant\u0020au\u0020pr\u00E9alable\u0020sa\u0020derni\u00E8re\u0020fiche\u0020si\u0020elle\u0020\u00E9tait\u0020encore\u0020\u00E0\u0020l\u0027\u00E9tat\u0020\u0027CR\u0027.",
             "url": "classes/Modeles-PdoGsb.html#method_creeNouvellesLignesFrais"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AcreeNouveauFraisHorsForfait\u0028\u0029",
             "name": "creeNouveauFraisHorsForfait",
-            "summary": "Cr\u00E9e\u0020un\u0020nouveau\u0020frais\u0020hors\u0020forfait\u0020pour\u0020un\u0020visiteur\u0020un\u0020mois\u0020donn\u00E9\n\u00E0\u0020partir\u0020des\u0020informations\u0020fournies\u0020en\u0020param\u00E8tre",
+            "summary": "Cr\u00E9e\u0020un\u0020nouveau\u0020frais\u0020hors\u0020forfait\u0020pour\u0020un\u0020visiteur\u0020et\u0020un\u0020mois\u0020donn\u00E9s.",
             "url": "classes/Modeles-PdoGsb.html#method_creeNouveauFraisHorsForfait"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AmajFraisHorsForfait\u0028\u0029",
+            "name": "majFraisHorsForfait",
+            "summary": "Modifie\u0020une\u0020ligne\u0020de\u0020frais\u0020hors\u0020forfait\u0020existante\u0020\u0028contr\u00F4le\u0020comptable\u0020\u002D\u0020T\u00E2che\u00201\u0029.",
+            "url": "classes/Modeles-PdoGsb.html#method_majFraisHorsForfait"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AsupprimerFraisHorsForfait\u0028\u0029",
             "name": "supprimerFraisHorsForfait",
-            "summary": "Supprime\u0020le\u0020frais\u0020hors\u0020forfait\u0020dont\u0020l\u0027id\u0020est\u0020pass\u00E9\u0020en\u0020argument",
+            "summary": "Supprime\u0020le\u0020frais\u0020hors\u0020forfait\u0020dont\u0020l\u0027id\u0020est\u0020pass\u00E9\u0020en\u0020argument\u0020\u0028utilis\u00E9\u0020c\u00F4t\u00E9\u0020visiteur\u0020avant\u0020cl\u00F4ture\u0029.",
             "url": "classes/Modeles-PdoGsb.html#method_supprimerFraisHorsForfait"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003ArefuserFraisHorsForfait\u0028\u0029",
+            "name": "refuserFraisHorsForfait",
+            "summary": "Refuse\u0020une\u0020ligne\u0020de\u0020frais\u0020hors\u0020forfait\u0020sans\u0020la\u0020supprimer\u0020\u003A\npr\u00E9fixe\u0020le\u0020libell\u00E9\u0020par\u0020\u0022REFUSE\u0020\u003A\u0020\u0022\u0020en\u0020tronquant\u0020\u00E0\u0020100\u0020caract\u00E8res\u0020maximum\u0020\u0028T\u00E2ches\u00201\u0020\u0026\u00204,\u0020Exception\u00208.b\u0029.",
+            "url": "classes/Modeles-PdoGsb.html#method_refuserFraisHorsForfait"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AreporterFraisHorsForfait\u0028\u0029",
+            "name": "reporterFraisHorsForfait",
+            "summary": "Reporte\u0020une\u0020ligne\u0020de\u0020frais\u0020hors\u0020forfait\u0020sur\u0020le\u0020mois\u0020suivant\u0020\u0028T\u00E2che\u00201,\u0020Exceptions\u00207.a\u0020\u0026\u00208.a\u0029.",
+            "url": "classes/Modeles-PdoGsb.html#method_reporterFraisHorsForfait"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetLesMoisDisponibles\u0028\u0029",
             "name": "getLesMoisDisponibles",
-            "summary": "Retourne\u0020les\u0020mois\u0020pour\u0020lesquel\u0020un\u0020visiteur\u0020a\u0020une\u0020fiche\u0020de\u0020frais",
+            "summary": "Retourne\u0020les\u0020mois\u0020pour\u0020lesquels\u0020un\u0020visiteur\u0020a\u0020une\u0020fiche\u0020de\u0020frais\u0020\u0028cl\u00E9\u0020\u003D\u0020aaaamm\u0029.",
             "url": "classes/Modeles-PdoGsb.html#method_getLesMoisDisponibles"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetLesMoisValidation\u0028\u0029",
+            "name": "getLesMoisValidation",
+            "summary": "Retourne\u0020la\u0020liste\u0020des\u0020mois\u0020propos\u00E9s\u0020\u00E0\u0020la\u0020validation\u0020comptable\u0020\u003A\ncombine\u0020les\u002012\u0020derniers\u0020mois\u0020selon\u0020la\u0020date\u0020du\u0020jour\u0020et\u0020les\u0020mois\u0020ayant\u0020des\u0020fiches\u0020cl\u00F4tur\u00E9es\u0020\u0028\u0027CL\u0027\u0029\u0020en\u0020base.",
+            "url": "classes/Modeles-PdoGsb.html#method_getLesMoisValidation"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetMoisGroupesParVisiteur\u0028\u0029",
+            "name": "getMoisGroupesParVisiteur",
+            "summary": "Retourne\u0020la\u0020correspondance\u0020de\u0020tous\u0020les\u0020mois\u0020existants\u0020group\u00E9s\u0020par\u0020identifiant\u0020visiteur.",
+            "url": "classes/Modeles-PdoGsb.html#method_getMoisGroupesParVisiteur"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AcloturerFichesFraisAvantMois\u0028\u0029",
+            "name": "cloturerFichesFraisAvantMois",
+            "summary": "Cl\u00F4ture\u0020automatiquement\u0020toutes\u0020les\u0020fiches\u0020rest\u00E9es\u0020\u00E0\u0020l\u0027\u00E9tat\u0020\u0027CR\u0027\u0020des\u0020mois\u0020ant\u00E9rieurs\u0020au\u0020mois\u0020courant.",
+            "url": "classes/Modeles-PdoGsb.html#method_cloturerFichesFraisAvantMois"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetLesInfosFicheFrais\u0028\u0029",
             "name": "getLesInfosFicheFrais",
-            "summary": "Retourne\u0020les\u0020informations\u0020d\u0027une\u0020fiche\u0020de\u0020frais\u0020d\u0027un\u0020visiteur\u0020pour\u0020un\nmois\u0020donn\u00E9",
+            "summary": "Retourne\u0020les\u0020informations\u0020d\u0027une\u0020fiche\u0020de\u0020frais\u0020d\u0027un\u0020visiteur\u0020pour\u0020un\u0020mois\u0020donn\u00E9.",
             "url": "classes/Modeles-PdoGsb.html#method_getLesInfosFicheFrais"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003AmajEtatFicheFrais\u0028\u0029",
@@ -271,335 +446,35 @@ Search.appendIndex(
             "summary": "Modifie\u0020l\u0027\u00E9tat\u0020et\u0020la\u0020date\u0020de\u0020modification\u0020d\u0027une\u0020fiche\u0020de\u0020frais.",
             "url": "classes/Modeles-PdoGsb.html#method_majEtatFicheFrais"
         },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AcalculerMontantFiche\u0028\u0029",
+            "name": "calculerMontantFiche",
+            "summary": "Calcule\u0020le\u0020montant\u0020total\u0020remboursable\u0020d\u0027une\u0020fiche\u0020de\u0020frais\u0020\u003A\nsomme\u0020des\u0020forfaits\u0020\u0028avec\u0020bar\u00E8me\u0020kilom\u00E9trique\u0020v\u00E9hicule\u0020\u002D\u0020T\u00E2che\u00206\u0029\n\u002B\u0020somme\u0020des\u0020frais\u0020hors\u0020forfait\u0020non\u0020refus\u00E9s\u0020\u0028hors\u0020pr\u00E9fixe\u0020\u0022REFUSE\u0020\u003A\u0022\u0020\u002D\u0020T\u00E2che\u00204\u0029.",
+            "url": "classes/Modeles-PdoGsb.html#method_calculerMontantFiche"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AvaliderFicheFrais\u0028\u0029",
+            "name": "validerFicheFrais",
+            "summary": "Valide\u0020d\u00E9finitivement\u0020une\u0020fiche\u0020de\u0020frais\u0020cl\u00F4tur\u00E9e\u0020\u003A\nenregistre\u0020le\u0020nombre\u0020de\u0020justificatifs,\u0020le\u0020montant\u0020valid\u00E9\u0020calcul\u00E9,\u0020l\u0027\u00E9tat\u0020\u0027VA\u0027\u0020et\u0020la\u0020date\u0020du\u0020jour\u0020\u0028T\u00E2che\u00201\u0029.",
+            "url": "classes/Modeles-PdoGsb.html#method_validerFicheFrais"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetVisiteurs\u0028\u0029",
+            "name": "getVisiteurs",
+            "summary": "Retourne\u0020la\u0020liste\u0020compl\u00E8te\u0020des\u0020visiteurs\u0020tri\u00E9e\u0020par\u0020nom\u0020et\u0020pr\u00E9nom.",
+            "url": "classes/Modeles-PdoGsb.html#method_getVisiteurs"
+        },                {
+            "fqsen": "\\Modeles\\PdoGsb\u003A\u003AgetLesFichesSuiviPaiement\u0028\u0029",
+            "name": "getLesFichesSuiviPaiement",
+            "summary": "Retourne\u0020toutes\u0020les\u0020fiches\u0020de\u0020frais\u0020\u00E9ligibles\u0020au\u0020suivi\u0020du\u0020paiement\u0020\u0028\u0027VA\u0027\u0020ou\u0020\u0027MP\u0027\u0029\u0020\u0028T\u00E2che\u00202\u0029.",
+            "url": "classes/Modeles-PdoGsb.html#method_getLesFichesSuiviPaiement"
+        },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003A\u0024connexion",
             "name": "connexion",
-            "summary": "",
+            "summary": "Instance\u0020PDO\u0020active\u0020vers\u0020la\u0020base\u0020de\u0020donn\u00E9es\u0020MySQL.",
             "url": "classes/Modeles-PdoGsb.html#property_connexion"
         },                {
             "fqsen": "\\Modeles\\PdoGsb\u003A\u003A\u0024instance",
             "name": "instance",
-            "summary": "",
+            "summary": "Instance\u0020unique\u0020de\u0020la\u0020classe\u0020PdoGsb\u0020\u0028Singleton\u0029.",
             "url": "classes/Modeles-PdoGsb.html#property_instance"
-        },                {
-            "fqsen": "\\ComposerAutoloaderInitb61b79819ae9165507c7f3b1ebfa76b0",
-            "name": "ComposerAutoloaderInitb61b79819ae9165507c7f3b1ebfa76b0",
-            "summary": "",
-            "url": "classes/ComposerAutoloaderInitb61b79819ae9165507c7f3b1ebfa76b0.html"
-        },                {
-            "fqsen": "\\ComposerAutoloaderInitb61b79819ae9165507c7f3b1ebfa76b0\u003A\u003AloadClassLoader\u0028\u0029",
-            "name": "loadClassLoader",
-            "summary": "",
-            "url": "classes/ComposerAutoloaderInitb61b79819ae9165507c7f3b1ebfa76b0.html#method_loadClassLoader"
-        },                {
-            "fqsen": "\\ComposerAutoloaderInitb61b79819ae9165507c7f3b1ebfa76b0\u003A\u003AgetLoader\u0028\u0029",
-            "name": "getLoader",
-            "summary": "",
-            "url": "classes/ComposerAutoloaderInitb61b79819ae9165507c7f3b1ebfa76b0.html#method_getLoader"
-        },                {
-            "fqsen": "\\ComposerAutoloaderInitb61b79819ae9165507c7f3b1ebfa76b0\u003A\u003A\u0024loader",
-            "name": "loader",
-            "summary": "",
-            "url": "classes/ComposerAutoloaderInitb61b79819ae9165507c7f3b1ebfa76b0.html#property_loader"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ComposerStaticInitb61b79819ae9165507c7f3b1ebfa76b0",
-            "name": "ComposerStaticInitb61b79819ae9165507c7f3b1ebfa76b0",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ComposerStaticInitb61b79819ae9165507c7f3b1ebfa76b0.html"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ComposerStaticInitb61b79819ae9165507c7f3b1ebfa76b0\u003A\u003AgetInitializer\u0028\u0029",
-            "name": "getInitializer",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ComposerStaticInitb61b79819ae9165507c7f3b1ebfa76b0.html#method_getInitializer"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ComposerStaticInitb61b79819ae9165507c7f3b1ebfa76b0\u003A\u003A\u0024prefixLengthsPsr4",
-            "name": "prefixLengthsPsr4",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ComposerStaticInitb61b79819ae9165507c7f3b1ebfa76b0.html#property_prefixLengthsPsr4"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ComposerStaticInitb61b79819ae9165507c7f3b1ebfa76b0\u003A\u003A\u0024prefixDirsPsr4",
-            "name": "prefixDirsPsr4",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ComposerStaticInitb61b79819ae9165507c7f3b1ebfa76b0.html#property_prefixDirsPsr4"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ComposerStaticInitb61b79819ae9165507c7f3b1ebfa76b0\u003A\u003A\u0024classMap",
-            "name": "classMap",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ComposerStaticInitb61b79819ae9165507c7f3b1ebfa76b0.html#property_classMap"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\includeFile\u0028\u0029",
-            "name": "includeFile",
-            "summary": "Scope\u0020isolated\u0020include.",
-            "url": "namespaces/composer-autoload.html#function_includeFile"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader",
-            "name": "ClassLoader",
-            "summary": "ClassLoader\u0020implements\u0020a\u0020PSR\u002D0,\u0020PSR\u002D4\u0020and\u0020classmap\u0020class\u0020loader.",
-            "url": "classes/Composer-Autoload-ClassLoader.html"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003A__construct\u0028\u0029",
-            "name": "__construct",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method___construct"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AgetPrefixes\u0028\u0029",
-            "name": "getPrefixes",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_getPrefixes"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AgetPrefixesPsr4\u0028\u0029",
-            "name": "getPrefixesPsr4",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_getPrefixesPsr4"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AgetFallbackDirs\u0028\u0029",
-            "name": "getFallbackDirs",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_getFallbackDirs"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AgetFallbackDirsPsr4\u0028\u0029",
-            "name": "getFallbackDirsPsr4",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_getFallbackDirsPsr4"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AgetClassMap\u0028\u0029",
-            "name": "getClassMap",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_getClassMap"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AaddClassMap\u0028\u0029",
-            "name": "addClassMap",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_addClassMap"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003Aadd\u0028\u0029",
-            "name": "add",
-            "summary": "Registers\u0020a\u0020set\u0020of\u0020PSR\u002D0\u0020directories\u0020for\u0020a\u0020given\u0020prefix,\u0020either\nappending\u0020or\u0020prepending\u0020to\u0020the\u0020ones\u0020previously\u0020set\u0020for\u0020this\u0020prefix.",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_add"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AaddPsr4\u0028\u0029",
-            "name": "addPsr4",
-            "summary": "Registers\u0020a\u0020set\u0020of\u0020PSR\u002D4\u0020directories\u0020for\u0020a\u0020given\u0020namespace,\u0020either\nappending\u0020or\u0020prepending\u0020to\u0020the\u0020ones\u0020previously\u0020set\u0020for\u0020this\u0020namespace.",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_addPsr4"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003Aset\u0028\u0029",
-            "name": "set",
-            "summary": "Registers\u0020a\u0020set\u0020of\u0020PSR\u002D0\u0020directories\u0020for\u0020a\u0020given\u0020prefix,\nreplacing\u0020any\u0020others\u0020previously\u0020set\u0020for\u0020this\u0020prefix.",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_set"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AsetPsr4\u0028\u0029",
-            "name": "setPsr4",
-            "summary": "Registers\u0020a\u0020set\u0020of\u0020PSR\u002D4\u0020directories\u0020for\u0020a\u0020given\u0020namespace,\nreplacing\u0020any\u0020others\u0020previously\u0020set\u0020for\u0020this\u0020namespace.",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_setPsr4"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AsetUseIncludePath\u0028\u0029",
-            "name": "setUseIncludePath",
-            "summary": "Turns\u0020on\u0020searching\u0020the\u0020include\u0020path\u0020for\u0020class\u0020files.",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_setUseIncludePath"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AgetUseIncludePath\u0028\u0029",
-            "name": "getUseIncludePath",
-            "summary": "Can\u0020be\u0020used\u0020to\u0020check\u0020if\u0020the\u0020autoloader\u0020uses\u0020the\u0020include\u0020path\u0020to\u0020check\nfor\u0020classes.",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_getUseIncludePath"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AsetClassMapAuthoritative\u0028\u0029",
-            "name": "setClassMapAuthoritative",
-            "summary": "Turns\u0020off\u0020searching\u0020the\u0020prefix\u0020and\u0020fallback\u0020directories\u0020for\u0020classes\nthat\u0020have\u0020not\u0020been\u0020registered\u0020with\u0020the\u0020class\u0020map.",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_setClassMapAuthoritative"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AisClassMapAuthoritative\u0028\u0029",
-            "name": "isClassMapAuthoritative",
-            "summary": "Should\u0020class\u0020lookup\u0020fail\u0020if\u0020not\u0020found\u0020in\u0020the\u0020current\u0020class\u0020map\u003F",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_isClassMapAuthoritative"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AsetApcuPrefix\u0028\u0029",
-            "name": "setApcuPrefix",
-            "summary": "APCu\u0020prefix\u0020to\u0020use\u0020to\u0020cache\u0020found\/not\u002Dfound\u0020classes,\u0020if\u0020the\u0020extension\u0020is\u0020enabled.",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_setApcuPrefix"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AgetApcuPrefix\u0028\u0029",
-            "name": "getApcuPrefix",
-            "summary": "The\u0020APCu\u0020prefix\u0020in\u0020use,\u0020or\u0020null\u0020if\u0020APCu\u0020caching\u0020is\u0020not\u0020enabled.",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_getApcuPrefix"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003Aregister\u0028\u0029",
-            "name": "register",
-            "summary": "Registers\u0020this\u0020instance\u0020as\u0020an\u0020autoloader.",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_register"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003Aunregister\u0028\u0029",
-            "name": "unregister",
-            "summary": "Unregisters\u0020this\u0020instance\u0020as\u0020an\u0020autoloader.",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_unregister"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AloadClass\u0028\u0029",
-            "name": "loadClass",
-            "summary": "Loads\u0020the\u0020given\u0020class\u0020or\u0020interface.",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_loadClass"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AfindFile\u0028\u0029",
-            "name": "findFile",
-            "summary": "Finds\u0020the\u0020path\u0020to\u0020the\u0020file\u0020where\u0020the\u0020class\u0020is\u0020defined.",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_findFile"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AgetRegisteredLoaders\u0028\u0029",
-            "name": "getRegisteredLoaders",
-            "summary": "Returns\u0020the\u0020currently\u0020registered\u0020loaders\u0020indexed\u0020by\u0020their\u0020corresponding\u0020vendor\u0020directories.",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_getRegisteredLoaders"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003AfindFileWithExtension\u0028\u0029",
-            "name": "findFileWithExtension",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#method_findFileWithExtension"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003A\u0024vendorDir",
-            "name": "vendorDir",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#property_vendorDir"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003A\u0024prefixLengthsPsr4",
-            "name": "prefixLengthsPsr4",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#property_prefixLengthsPsr4"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003A\u0024prefixDirsPsr4",
-            "name": "prefixDirsPsr4",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#property_prefixDirsPsr4"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003A\u0024fallbackDirsPsr4",
-            "name": "fallbackDirsPsr4",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#property_fallbackDirsPsr4"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003A\u0024prefixesPsr0",
-            "name": "prefixesPsr0",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#property_prefixesPsr0"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003A\u0024fallbackDirsPsr0",
-            "name": "fallbackDirsPsr0",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#property_fallbackDirsPsr0"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003A\u0024useIncludePath",
-            "name": "useIncludePath",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#property_useIncludePath"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003A\u0024classMap",
-            "name": "classMap",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#property_classMap"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003A\u0024classMapAuthoritative",
-            "name": "classMapAuthoritative",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#property_classMapAuthoritative"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003A\u0024missingClasses",
-            "name": "missingClasses",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#property_missingClasses"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003A\u0024apcuPrefix",
-            "name": "apcuPrefix",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#property_apcuPrefix"
-        },                {
-            "fqsen": "\\Composer\\Autoload\\ClassLoader\u003A\u003A\u0024registeredLoaders",
-            "name": "registeredLoaders",
-            "summary": "",
-            "url": "classes/Composer-Autoload-ClassLoader.html#property_registeredLoaders"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions",
-            "name": "InstalledVersions",
-            "summary": "This\u0020class\u0020is\u0020copied\u0020in\u0020every\u0020Composer\u0020installed\u0020project\u0020and\u0020available\u0020to\u0020all",
-            "url": "classes/Composer-InstalledVersions.html"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003AgetInstalledPackages\u0028\u0029",
-            "name": "getInstalledPackages",
-            "summary": "Returns\u0020a\u0020list\u0020of\u0020all\u0020package\u0020names\u0020which\u0020are\u0020present,\u0020either\u0020by\u0020being\u0020installed,\u0020replaced\u0020or\u0020provided",
-            "url": "classes/Composer-InstalledVersions.html#method_getInstalledPackages"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003AgetInstalledPackagesByType\u0028\u0029",
-            "name": "getInstalledPackagesByType",
-            "summary": "Returns\u0020a\u0020list\u0020of\u0020all\u0020package\u0020names\u0020with\u0020a\u0020specific\u0020type\u0020e.g.\u0020\u0027library\u0027",
-            "url": "classes/Composer-InstalledVersions.html#method_getInstalledPackagesByType"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003AisInstalled\u0028\u0029",
-            "name": "isInstalled",
-            "summary": "Checks\u0020whether\u0020the\u0020given\u0020package\u0020is\u0020installed",
-            "url": "classes/Composer-InstalledVersions.html#method_isInstalled"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003Asatisfies\u0028\u0029",
-            "name": "satisfies",
-            "summary": "Checks\u0020whether\u0020the\u0020given\u0020package\u0020satisfies\u0020a\u0020version\u0020constraint",
-            "url": "classes/Composer-InstalledVersions.html#method_satisfies"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003AgetVersionRanges\u0028\u0029",
-            "name": "getVersionRanges",
-            "summary": "Returns\u0020a\u0020version\u0020constraint\u0020representing\u0020all\u0020the\u0020range\u0028s\u0029\u0020which\u0020are\u0020installed\u0020for\u0020a\u0020given\u0020package",
-            "url": "classes/Composer-InstalledVersions.html#method_getVersionRanges"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003AgetVersion\u0028\u0029",
-            "name": "getVersion",
-            "summary": "",
-            "url": "classes/Composer-InstalledVersions.html#method_getVersion"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003AgetPrettyVersion\u0028\u0029",
-            "name": "getPrettyVersion",
-            "summary": "",
-            "url": "classes/Composer-InstalledVersions.html#method_getPrettyVersion"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003AgetReference\u0028\u0029",
-            "name": "getReference",
-            "summary": "",
-            "url": "classes/Composer-InstalledVersions.html#method_getReference"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003AgetInstallPath\u0028\u0029",
-            "name": "getInstallPath",
-            "summary": "",
-            "url": "classes/Composer-InstalledVersions.html#method_getInstallPath"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003AgetRootPackage\u0028\u0029",
-            "name": "getRootPackage",
-            "summary": "",
-            "url": "classes/Composer-InstalledVersions.html#method_getRootPackage"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003AgetRawData\u0028\u0029",
-            "name": "getRawData",
-            "summary": "Returns\u0020the\u0020raw\u0020installed.php\u0020data\u0020for\u0020custom\u0020implementations",
-            "url": "classes/Composer-InstalledVersions.html#method_getRawData"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003AgetAllRawData\u0028\u0029",
-            "name": "getAllRawData",
-            "summary": "Returns\u0020the\u0020raw\u0020data\u0020of\u0020all\u0020installed.php\u0020which\u0020are\u0020currently\u0020loaded\u0020for\u0020custom\u0020implementations",
-            "url": "classes/Composer-InstalledVersions.html#method_getAllRawData"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003Areload\u0028\u0029",
-            "name": "reload",
-            "summary": "Lets\u0020you\u0020reload\u0020the\u0020static\u0020array\u0020from\u0020another\u0020file",
-            "url": "classes/Composer-InstalledVersions.html#method_reload"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003AgetInstalled\u0028\u0029",
-            "name": "getInstalled",
-            "summary": "",
-            "url": "classes/Composer-InstalledVersions.html#method_getInstalled"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003A\u0024installed",
-            "name": "installed",
-            "summary": "",
-            "url": "classes/Composer-InstalledVersions.html#property_installed"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003A\u0024canGetVendors",
-            "name": "canGetVendors",
-            "summary": "",
-            "url": "classes/Composer-InstalledVersions.html#property_canGetVendors"
-        },                {
-            "fqsen": "\\Composer\\InstalledVersions\u003A\u003A\u0024installedByVendor",
-            "name": "installedByVendor",
-            "summary": "",
-            "url": "classes/Composer-InstalledVersions.html#property_installedByVendor"
         },                {
             "fqsen": "\\",
             "name": "\\",
@@ -615,15 +490,5 @@ Search.appendIndex(
             "name": "Modeles",
             "summary": "",
             "url": "namespaces/modeles.html"
-        },                {
-            "fqsen": "\\Composer\\Autoload",
-            "name": "Autoload",
-            "summary": "",
-            "url": "namespaces/composer-autoload.html"
-        },                {
-            "fqsen": "\\Composer",
-            "name": "Composer",
-            "summary": "",
-            "url": "namespaces/composer.html"
         }            ]
 );

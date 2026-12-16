@@ -22,6 +22,12 @@ use Modeles\PdoGsb;
 
 require_once __DIR__ . '/fpdf/fpdf.php';
 
+/**
+ * Générateur et gestionnaire de cache PDF pour les états de frais remboursés (Tâches 7 et 8).
+ *
+ * @category PPE
+ * @package  GSB
+ */
 class PdfGsb
 {
     /**

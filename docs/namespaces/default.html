@@ -6,11 +6,14 @@
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png"/>
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png"/>
     <link rel="icon" href="images/favicon.ico"/>
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/base.css">
             <link rel="preconnect" href="https://fonts.gstatic.com">
-        <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="css/template.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.0/css/all.min.css" integrity="sha256-ybRkN9dBjhcS2qrW1z+hfCxq+1aBdwyQM5wlQoQVt/0=" crossorigin="anonymous" />
@@ -19,6 +22,7 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.23.0/plugins/line-highlight/prism-line-highlight.css">
                 <script src="https://cdn.jsdelivr.net/npm/fuse.js@3.4.6"></script>
         <script src="https://cdn.jsdelivr.net/npm/css-vars-ponyfill@2"></script>
+        <script src="js/template.js"></script>
         <script src="js/search.js"></script>
         <script defer src="js/searchIndex.js"></script>
     </head>
@@ -52,8 +56,8 @@
 <label class="phpdocumentor-sidebar__menu-icon" for="sidebar-button">
     Menu
 </label>
-<aside class="phpdocumentor-column -four phpdocumentor-sidebar">
-                    <section class="phpdocumentor-sidebar__category">
+<aside class="phpdocumentor-column -three phpdocumentor-sidebar">
+                    <section class="phpdocumentor-sidebar__category -namespaces">
             <h2 class="phpdocumentor-sidebar__category-header">Namespaces</h2>
                                     <h4 class="phpdocumentor-sidebar__root-namespace">
     <a href="namespaces/outils.html" class="">Outils</a>
@@ -63,18 +67,8 @@
     <a href="namespaces/modeles.html" class="">Modeles</a>
 </h4>
 
-                                    <h4 class="phpdocumentor-sidebar__root-namespace">
-    <a href="namespaces/composer.html" class="">Composer</a>
-</h4>
-    <ul class="phpdocumentor-list">
-                    <li>
-                <a href="namespaces/composer-autoload.html" class="">Autoload</a>
-                
-            </li>
-            </ul>
-
                         </section>
-                <section class="phpdocumentor-sidebar__category">
+                <section class="phpdocumentor-sidebar__category -packages">
             <h2 class="phpdocumentor-sidebar__category-header">Packages</h2>
                                     <h4 class="phpdocumentor-sidebar__root-namespace">
     <a href="packages/GSB.html" class="">GSB</a>
@@ -86,165 +80,166 @@
 
                         </section>
             
-    <section class="phpdocumentor-sidebar__category">
+    <section class="phpdocumentor-sidebar__category -reports">
         <h2 class="phpdocumentor-sidebar__category-header">Reports</h2>
                 <h3 class="phpdocumentor-sidebar__root-package"><a href="reports/deprecated.html">Deprecated</a></h3>
         <h3 class="phpdocumentor-sidebar__root-package"><a href="reports/errors.html">Errors</a></h3>
         <h3 class="phpdocumentor-sidebar__root-package"><a href="reports/markers.html">Markers</a></h3>
     </section>
 
-    <section class="phpdocumentor-sidebar__category">
+    <section class="phpdocumentor-sidebar__category -indices">
         <h2 class="phpdocumentor-sidebar__category-header">Indices</h2>
         <h3 class="phpdocumentor-sidebar__root-package"><a href="indices/files.html">Files</a></h3>
     </section>
 </aside>
 
-            <div class="phpdocumentor-column -eight phpdocumentor-content">
-                    <ul class="phpdocumentor-breadcrumbs">
+            <div class="phpdocumentor-column -nine phpdocumentor-content">
+                                <section>
+                                        <ul class="phpdocumentor-breadcrumbs">
     </ul>
 
     <article class="phpdocumentor-element -namespace">
         <h2 class="phpdocumentor-content__title">API Documentation</h2>
 
         
-<h3 id="namespaces">
-    Namespaces
-    <a href="#namespaces" class="headerlink"><i class="fas fa-link"></i></a>
+<h3 id="toc">
+    Table of Contents
+    <a href="namespaces/default.html#toc" class="headerlink"><i class="fas fa-link"></i></a>
+
 </h3>
 
+
+<h4 id="namespaces">
+    Namespaces
+    <a href="namespaces/default.html#namespaces" class="headerlink"><i class="fas fa-link"></i></a>
+
+</h4>
 <dl class="phpdocumentor-table-of-contents">
             <dt class="phpdocumentor-table-of-contents__entry -namespace"><a href="namespaces/outils.html"><abbr title="\Outils">Outils</abbr></a></dt>
             <dt class="phpdocumentor-table-of-contents__entry -namespace"><a href="namespaces/modeles.html"><abbr title="\Modeles">Modeles</abbr></a></dt>
-            <dt class="phpdocumentor-table-of-contents__entry -namespace"><a href="namespaces/composer.html"><abbr title="\Composer">Composer</abbr></a></dt>
-    </dl>
-
-<h3 id="interfaces_class_traits">
-    Interfaces, Classes, Traits and Enums
-    <a href="#interfaces_class_traits" class="headerlink"><i class="fas fa-link"></i></a>
-</h3>
-
-<dl class="phpdocumentor-table-of-contents">
-    
-            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/ComposerAutoloaderInitb61b79819ae9165507c7f3b1ebfa76b0.html"><abbr title="\ComposerAutoloaderInitb61b79819ae9165507c7f3b1ebfa76b0">ComposerAutoloaderInitb61b79819ae9165507c7f3b1ebfa76b0</abbr></a></dt>
-        <dd></dd>
-    
-    
     </dl>
 
 
-<h3 id="toc">
-    Table of Contents
-    <a href="#toc" class="headerlink"><i class="fas fa-link"></i></a>
-</h3>
 
+
+
+<h4 id="toc-constants">
+    Constants
+    <a href="namespaces/default.html#toc-constants" class="headerlink"><i class="fas fa-link"></i></a>
+
+</h4>
 <dl class="phpdocumentor-table-of-contents">
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
-    <a href="namespaces/default.html#constant_DB_DSN">DB_DSN</a>
+    <a class="" href="namespaces/default.html#constant_DB_DSN">DB_DSN</a>
     <span>
-        &nbsp;= &quot;mysql:host=&quot; . \DB_URL . &quot;;dbname=&quot; . \DB_NAME . &quot;;charset=UTF8&quot;                            </span>
+        &nbsp;: mixed&nbsp;= &quot;mysql:host=&quot; . \DB_URL . &quot;;dbname=&quot; . \DB_NAME...                            </span>
 </dt>
-<dd></dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
-    <a href="namespaces/default.html#constant_DB_NAME">DB_NAME</a>
+    <a class="" href="namespaces/default.html#constant_DB_NAME">DB_NAME</a>
     <span>
-        &nbsp;= &quot;gsb_frais&quot;                            </span>
+        &nbsp;: mixed&nbsp;= &quot;gsb_frais&quot;                            </span>
 </dt>
-<dd></dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
-    <a href="namespaces/default.html#constant_DB_PWD">DB_PWD</a>
+    <a class="" href="namespaces/default.html#constant_DB_PWD">DB_PWD</a>
     <span>
-        &nbsp;= &quot;secret&quot;                            </span>
+        &nbsp;: mixed&nbsp;= &quot;secret&quot;                            </span>
 </dt>
-<dd></dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
-    <a href="namespaces/default.html#constant_DB_URL">DB_URL</a>
+    <a class="" href="namespaces/default.html#constant_DB_URL">DB_URL</a>
     <span>
-        &nbsp;= &quot;localhost&quot;                            </span>
+        &nbsp;: mixed&nbsp;= &quot;localhost&quot;                            </span>
 </dt>
-<dd></dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
-    <a href="namespaces/default.html#constant_DB_USER">DB_USER</a>
+    <a class="" href="namespaces/default.html#constant_DB_USER">DB_USER</a>
     <span>
-        &nbsp;= &quot;userGsb&quot;                            </span>
+        &nbsp;: mixed&nbsp;= &quot;userGsb&quot;                            </span>
 </dt>
-<dd></dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
-    <a href="namespaces/default.html#constant_PATH_CTRLS">PATH_CTRLS</a>
+    <a class="" href="namespaces/default.html#constant_PATH_CTRLS">PATH_CTRLS</a>
     <span>
-        &nbsp;= &#039;../src/Controleurs/&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;../src/Controleurs/&#039;                            </span>
 </dt>
-<dd></dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
-    <a href="namespaces/default.html#constant_PATH_VIEWS">PATH_VIEWS</a>
+    <a class="" href="namespaces/default.html#constant_PATH_VIEWS">PATH_VIEWS</a>
     <span>
-        &nbsp;= &#039;../src/Vues/&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;../src/Vues/&#039;                            </span>
 </dt>
-<dd></dd>
 
-                            <dt class="phpdocumentor-table-of-contents__entry -function -">
-    <a href="namespaces/default.html#function_getLesVisiteurs">getLesVisiteurs()</a>
+    </dl>
+
+
+
+
+<h4 id="toc-functions">
+    Functions
+    <a href="namespaces/default.html#toc-functions" class="headerlink"><i class="fas fa-link"></i></a>
+
+</h4>
+<dl class="phpdocumentor-table-of-contents">
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_getLesVisiteurs">getLesVisiteurs()</a>
     <span>
                                 &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Fonction qui retourne la liste des visiteurs</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
-    <a href="namespaces/default.html#function_getNbTable">getNbTable()</a>
+    <a class="" href="namespaces/default.html#function_getNbTable">getNbTable()</a>
     <span>
                                 &nbsp;: int    </span>
 </dt>
 <dd>Fonction générique qui retourne le nombre d&#039;enregistrements d&#039;une table</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
-    <a href="namespaces/default.html#function_getLesFichesFrais">getLesFichesFrais()</a>
+    <a class="" href="namespaces/default.html#function_getLesFichesFrais">getLesFichesFrais()</a>
     <span>
                                 &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Fonction qui retourne la liste des fiches de frais</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
-    <a href="namespaces/default.html#function_getLesIdFraisForfait">getLesIdFraisForfait()</a>
+    <a class="" href="namespaces/default.html#function_getLesIdFraisForfait">getLesIdFraisForfait()</a>
     <span>
                                 &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Fonction qui retourne les id des fiches de frais</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
-    <a href="namespaces/default.html#function_getMoisSuivant">getMoisSuivant()</a>
+    <a class="" href="namespaces/default.html#function_getMoisSuivant">getMoisSuivant()</a>
     <span>
                                 &nbsp;: string    </span>
 </dt>
 <dd>Fonction qui retourne le mois suivant un mois passé en paramètre</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
-    <a href="namespaces/default.html#function_getMoisPrecedent">getMoisPrecedent()</a>
+    <a class="" href="namespaces/default.html#function_getMoisPrecedent">getMoisPrecedent()</a>
     <span>
                                 &nbsp;: string    </span>
 </dt>
 <dd>Fonction qui retourne le mois précédent un mois passé en paramètre</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
-    <a href="namespaces/default.html#function_creationFichesFrais">creationFichesFrais()</a>
+    <a class="" href="namespaces/default.html#function_creationFichesFrais">creationFichesFrais()</a>
     <span>
                                 &nbsp;: null    </span>
 </dt>
 <dd>Fonction qui crée les fiches de frais (via des INSERT SQL)</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
-    <a href="namespaces/default.html#function_creationFraisForfait">creationFraisForfait()</a>
+    <a class="" href="namespaces/default.html#function_creationFraisForfait">creationFraisForfait()</a>
     <span>
                                 &nbsp;: null    </span>
 </dt>
 <dd>Fonction qui crée des lignes de frais au forfait (via des INSERT SQL)</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
-    <a href="namespaces/default.html#function_getDesFraisHorsForfait">getDesFraisHorsForfait()</a>
+    <a class="" href="namespaces/default.html#function_getDesFraisHorsForfait">getDesFraisHorsForfait()</a>
     <span>
                                 &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
@@ -252,7 +247,7 @@
 aléatoire</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
-    <a href="namespaces/default.html#function_updateMdpVisiteur">updateMdpVisiteur()</a>
+    <a class="" href="namespaces/default.html#function_updateMdpVisiteur">updateMdpVisiteur()</a>
     <span>
                                 &nbsp;: null    </span>
 </dt>
@@ -260,14 +255,14 @@ aléatoire</dd>
 pass aléatoire</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
-    <a href="namespaces/default.html#function_creationFraisHorsForfait">creationFraisHorsForfait()</a>
+    <a class="" href="namespaces/default.html#function_creationFraisHorsForfait">creationFraisHorsForfait()</a>
     <span>
                                 &nbsp;: null    </span>
 </dt>
 <dd>Fonction qui crée des lignes de frais hors forfait (via des INSERT SQL)</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
-    <a href="namespaces/default.html#function_getMois">getMois()</a>
+    <a class="" href="namespaces/default.html#function_getMois">getMois()</a>
     <span>
                                 &nbsp;: string    </span>
 </dt>
@@ -275,11 +270,23 @@ pass aléatoire</dd>
 date passée en paramètre</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
-    <a href="namespaces/default.html#function_majFicheFrais">majFicheFrais()</a>
+    <a class="" href="namespaces/default.html#function_majFicheFrais">majFicheFrais()</a>
     <span>
                                 &nbsp;: null    </span>
 </dt>
 <dd>Fonction qui met à jour les montants des fiches de frais (via des UPDATE SQL)</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_getLesVisiteur">getLesVisiteur()</a>
+    <span>
+                                &nbsp;: mixed    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_getLescomptable">getLescomptable()</a>
+    <span>
+                                &nbsp;: mixed    </span>
+</dt>
 
     </dl>
 
@@ -288,11 +295,13 @@ date passée en paramètre</dd>
         <h3 class="phpdocumentor-elements__header" id="constants">
             Constants
             <a href="namespaces/default.html#constants" class="headerlink"><i class="fas fa-link"></i></a>
+
         </h3>
                     <article class="phpdocumentor-element -constant -public ">
     <h4 class="phpdocumentor-element__name" id="constant_DB_DSN">
         DB_DSN
         <a href="namespaces/default.html#constant_DB_DSN" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
 
     <aside class="phpdocumentor-element-found-in">
@@ -303,6 +312,7 @@ date passée en paramètre</dd>
     </aside>
 
     
+    
     <code class="phpdocumentor-signature phpdocumentor-code ">
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
@@ -311,17 +321,17 @@ date passée en paramètre</dd>
 </code>
 
 
-        <section class="phpdocumentor-description"></section>
-
-        <section class="phpdocumentor-description"></section>
-
+    
+    
     
 
-</article>
+        
+    </article>
                     <article class="phpdocumentor-element -constant -public ">
     <h4 class="phpdocumentor-element__name" id="constant_DB_NAME">
         DB_NAME
         <a href="namespaces/default.html#constant_DB_NAME" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
 
     <aside class="phpdocumentor-element-found-in">
@@ -332,6 +342,7 @@ date passée en paramètre</dd>
     </aside>
 
     
+    
     <code class="phpdocumentor-signature phpdocumentor-code ">
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
@@ -340,17 +351,17 @@ date passée en paramètre</dd>
 </code>
 
 
-        <section class="phpdocumentor-description"></section>
-
-        <section class="phpdocumentor-description"></section>
-
+    
+    
     
 
-</article>
+        
+    </article>
                     <article class="phpdocumentor-element -constant -public ">
     <h4 class="phpdocumentor-element__name" id="constant_DB_PWD">
         DB_PWD
         <a href="namespaces/default.html#constant_DB_PWD" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
 
     <aside class="phpdocumentor-element-found-in">
@@ -361,6 +372,7 @@ date passée en paramètre</dd>
     </aside>
 
     
+    
     <code class="phpdocumentor-signature phpdocumentor-code ">
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
@@ -369,17 +381,17 @@ date passée en paramètre</dd>
 </code>
 
 
-        <section class="phpdocumentor-description"></section>
-
-        <section class="phpdocumentor-description"></section>
-
+    
+    
     
 
-</article>
+        
+    </article>
                     <article class="phpdocumentor-element -constant -public ">
     <h4 class="phpdocumentor-element__name" id="constant_DB_URL">
         DB_URL
         <a href="namespaces/default.html#constant_DB_URL" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
 
     <aside class="phpdocumentor-element-found-in">
@@ -389,6 +401,7 @@ date passée en paramètre</dd>
 
     </aside>
 
+    
     
     <code class="phpdocumentor-signature phpdocumentor-code ">
     <span class="phpdocumentor-signature__visibility">public</span>
@@ -398,17 +411,17 @@ date passée en paramètre</dd>
 </code>
 
 
-        <section class="phpdocumentor-description"></section>
-
-        <section class="phpdocumentor-description"></section>
-
+    
+    
     
 
-</article>
+        
+    </article>
                     <article class="phpdocumentor-element -constant -public ">
     <h4 class="phpdocumentor-element__name" id="constant_DB_USER">
         DB_USER
         <a href="namespaces/default.html#constant_DB_USER" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
 
     <aside class="phpdocumentor-element-found-in">
@@ -419,6 +432,7 @@ date passée en paramètre</dd>
     </aside>
 
     
+    
     <code class="phpdocumentor-signature phpdocumentor-code ">
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
@@ -427,17 +441,17 @@ date passée en paramètre</dd>
 </code>
 
 
-        <section class="phpdocumentor-description"></section>
-
-        <section class="phpdocumentor-description"></section>
-
+    
+    
     
 
-</article>
+        
+    </article>
                     <article class="phpdocumentor-element -constant -public ">
     <h4 class="phpdocumentor-element__name" id="constant_PATH_CTRLS">
         PATH_CTRLS
         <a href="namespaces/default.html#constant_PATH_CTRLS" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
 
     <aside class="phpdocumentor-element-found-in">
@@ -448,6 +462,7 @@ date passée en paramètre</dd>
     </aside>
 
     
+    
     <code class="phpdocumentor-signature phpdocumentor-code ">
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
@@ -456,17 +471,17 @@ date passée en paramètre</dd>
 </code>
 
 
-        <section class="phpdocumentor-description"></section>
-
-        <section class="phpdocumentor-description"></section>
-
+    
+    
     
 
-</article>
+        
+    </article>
                     <article class="phpdocumentor-element -constant -public ">
     <h4 class="phpdocumentor-element__name" id="constant_PATH_VIEWS">
         PATH_VIEWS
         <a href="namespaces/default.html#constant_PATH_VIEWS" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
 
     <aside class="phpdocumentor-element-found-in">
@@ -477,6 +492,7 @@ date passée en paramètre</dd>
     </aside>
 
     
+    
     <code class="phpdocumentor-signature phpdocumentor-code ">
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
@@ -485,24 +501,25 @@ date passée en paramètre</dd>
 </code>
 
 
-        <section class="phpdocumentor-description"></section>
-
-        <section class="phpdocumentor-description"></section>
-
+    
+    
     
 
-</article>
+        
+    </article>
             </section>
 
             <section class="phpdocumentor-functions">
         <h3 class="phpdocumentor-elements__header" id="functions">
             Functions
             <a href="namespaces/default.html#functions" class="headerlink"><i class="fas fa-link"></i></a>
+
         </h3>
                     <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_getLesVisiteurs">
         getLesVisiteurs()
         <a href="namespaces/default.html#function_getLesVisiteurs" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="bin/gendatas/fonctions.php"><a href="files/bin-gendatas-fonctions.html"><abbr title="bin/gendatas/fonctions.php">fonctions.php</abbr></a></abbr>
@@ -513,16 +530,17 @@ date passée en paramètre</dd>
 
         <p class="phpdocumentor-summary">Fonction qui retourne la liste des visiteurs</p>
 
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">getLesVisiteurs</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
+                    <span class="phpdocumentor-signature__name">getLesVisiteurs</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-signature__argument__name">$pdo</span>
-                : <span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr></span>
+                <span class="phpdocumentor-argument-list__argument__name">$pdo</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\PDO">PDO</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>instance de la classe PDO utilisée pour se connecter</p>
@@ -533,18 +551,21 @@ date passée en paramètre</dd>
 
     
 
+            <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-    <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
-            &mdash;
-            <section class="phpdocumentor-description"><p>de visiteurs</p>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>de visiteurs</p>
 </section>
 
-    
+            </section>
+
 </article>
                     <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_getNbTable">
         getNbTable()
         <a href="namespaces/default.html#function_getNbTable" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="bin/gendatas/fonctions.php"><a href="files/bin-gendatas-fonctions.html"><abbr title="bin/gendatas/fonctions.php">fonctions.php</abbr></a></abbr>
@@ -555,16 +576,17 @@ date passée en paramètre</dd>
 
         <p class="phpdocumentor-summary">Fonction générique qui retourne le nombre d&#039;enregistrements d&#039;une table</p>
 
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">getNbTable</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__return-type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$table</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
+                    <span class="phpdocumentor-signature__name">getNbTable</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$table</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
 
     
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-signature__argument__name">$pdo</span>
-                : <span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr></span>
+                <span class="phpdocumentor-argument-list__argument__name">$pdo</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\PDO">PDO</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>Instance de la classe PDO utilisée pour se connecter</p>
@@ -572,8 +594,8 @@ date passée en paramètre</dd>
 
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-signature__argument__name">$table</span>
-                : <span class="phpdocumentor-signature__argument__return-type">string</span>
+                <span class="phpdocumentor-argument-list__argument__name">$table</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>Nom de la table que l'on veut utiliser</p>
@@ -584,18 +606,21 @@ date passée en paramètre</dd>
 
     
 
+            <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-    <span class="phpdocumentor-signature__response_type">int</span>
-            &mdash;
-            <section class="phpdocumentor-description"><p>avec le nombre d'enregistrements</p>
+        <span class="phpdocumentor-signature__response_type">int</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>avec le nombre d'enregistrements</p>
 </section>
 
-    
+            </section>
+
 </article>
                     <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_getLesFichesFrais">
         getLesFichesFrais()
         <a href="namespaces/default.html#function_getLesFichesFrais" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="bin/gendatas/fonctions.php"><a href="files/bin-gendatas-fonctions.html"><abbr title="bin/gendatas/fonctions.php">fonctions.php</abbr></a></abbr>
@@ -606,16 +631,17 @@ date passée en paramètre</dd>
 
         <p class="phpdocumentor-summary">Fonction qui retourne la liste des fiches de frais</p>
 
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">getLesFichesFrais</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
+                    <span class="phpdocumentor-signature__name">getLesFichesFrais</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-signature__argument__name">$pdo</span>
-                : <span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr></span>
+                <span class="phpdocumentor-argument-list__argument__name">$pdo</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\PDO">PDO</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>instance de la classe PDO utilisée pour se connecter</p>
@@ -626,18 +652,21 @@ date passée en paramètre</dd>
 
     
 
+            <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-    <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
-            &mdash;
-            <section class="phpdocumentor-description"><p>de fiches de frais</p>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>de fiches de frais</p>
 </section>
 
-    
+            </section>
+
 </article>
                     <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_getLesIdFraisForfait">
         getLesIdFraisForfait()
         <a href="namespaces/default.html#function_getLesIdFraisForfait" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="bin/gendatas/fonctions.php"><a href="files/bin-gendatas-fonctions.html"><abbr title="bin/gendatas/fonctions.php">fonctions.php</abbr></a></abbr>
@@ -648,16 +677,17 @@ date passée en paramètre</dd>
 
         <p class="phpdocumentor-summary">Fonction qui retourne les id des fiches de frais</p>
 
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">getLesIdFraisForfait</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
+                    <span class="phpdocumentor-signature__name">getLesIdFraisForfait</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-signature__argument__name">$pdo</span>
-                : <span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr></span>
+                <span class="phpdocumentor-argument-list__argument__name">$pdo</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\PDO">PDO</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>instance de la classe PDO utilisée pour se connecter</p>
@@ -668,18 +698,21 @@ date passée en paramètre</dd>
 
     
 
+            <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-    <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
-            &mdash;
-            <section class="phpdocumentor-description"><p>de id de fiches de frais</p>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>de id de fiches de frais</p>
 </section>
 
-    
+            </section>
+
 </article>
                     <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_getMoisSuivant">
         getMoisSuivant()
         <a href="namespaces/default.html#function_getMoisSuivant" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="bin/gendatas/fonctions.php"><a href="files/bin-gendatas-fonctions.html"><abbr title="bin/gendatas/fonctions.php">fonctions.php</abbr></a></abbr>
@@ -690,16 +723,17 @@ date passée en paramètre</dd>
 
         <p class="phpdocumentor-summary">Fonction qui retourne le mois suivant un mois passé en paramètre</p>
 
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">getMoisSuivant</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$mois</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+                    <span class="phpdocumentor-signature__name">getMoisSuivant</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$mois</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
     
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-signature__argument__name">$mois</span>
-                : <span class="phpdocumentor-signature__argument__return-type">string</span>
+                <span class="phpdocumentor-argument-list__argument__name">$mois</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>Contient le mois à utiliser</p>
@@ -710,18 +744,21 @@ date passée en paramètre</dd>
 
     
 
+            <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-    <span class="phpdocumentor-signature__response_type">string</span>
-            &mdash;
-            <section class="phpdocumentor-description"><p>le mois d'après</p>
+        <span class="phpdocumentor-signature__response_type">string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>le mois d'après</p>
 </section>
 
-    
+            </section>
+
 </article>
                     <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_getMoisPrecedent">
         getMoisPrecedent()
         <a href="namespaces/default.html#function_getMoisPrecedent" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="bin/gendatas/fonctions.php"><a href="files/bin-gendatas-fonctions.html"><abbr title="bin/gendatas/fonctions.php">fonctions.php</abbr></a></abbr>
@@ -732,16 +769,17 @@ date passée en paramètre</dd>
 
         <p class="phpdocumentor-summary">Fonction qui retourne le mois précédent un mois passé en paramètre</p>
 
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">getMoisPrecedent</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$mois</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+                    <span class="phpdocumentor-signature__name">getMoisPrecedent</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$mois</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
     
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-signature__argument__name">$mois</span>
-                : <span class="phpdocumentor-signature__argument__return-type">string</span>
+                <span class="phpdocumentor-argument-list__argument__name">$mois</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>Contient le mois à utiliser</p>
@@ -752,18 +790,21 @@ date passée en paramètre</dd>
 
     
 
+            <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-    <span class="phpdocumentor-signature__response_type">string</span>
-            &mdash;
-            <section class="phpdocumentor-description"><p>le mois d'avant</p>
+        <span class="phpdocumentor-signature__response_type">string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>le mois d'avant</p>
 </section>
 
-    
+            </section>
+
 </article>
                     <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_creationFichesFrais">
         creationFichesFrais()
         <a href="namespaces/default.html#function_creationFichesFrais" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="bin/gendatas/fonctions.php"><a href="files/bin-gendatas-fonctions.html"><abbr title="bin/gendatas/fonctions.php">fonctions.php</abbr></a></abbr>
@@ -774,16 +815,17 @@ date passée en paramètre</dd>
 
         <p class="phpdocumentor-summary">Fonction qui crée les fiches de frais (via des INSERT SQL)</p>
 
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">creationFichesFrais</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null</span></code>
+                    <span class="phpdocumentor-signature__name">creationFichesFrais</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null</span></code>
 
     
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-signature__argument__name">$pdo</span>
-                : <span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr></span>
+                <span class="phpdocumentor-argument-list__argument__name">$pdo</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\PDO">PDO</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>instance de la classe PDO utilisée pour se connecter</p>
@@ -794,16 +836,17 @@ date passée en paramètre</dd>
 
     
 
+            <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-    <span class="phpdocumentor-signature__response_type">null</span>
-            &mdash;
-        
-    
+        <span class="phpdocumentor-signature__response_type">null</span>
+            </section>
+
 </article>
                     <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_creationFraisForfait">
         creationFraisForfait()
         <a href="namespaces/default.html#function_creationFraisForfait" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="bin/gendatas/fonctions.php"><a href="files/bin-gendatas-fonctions.html"><abbr title="bin/gendatas/fonctions.php">fonctions.php</abbr></a></abbr>
@@ -814,16 +857,17 @@ date passée en paramètre</dd>
 
         <p class="phpdocumentor-summary">Fonction qui crée des lignes de frais au forfait (via des INSERT SQL)</p>
 
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">creationFraisForfait</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null</span></code>
+                    <span class="phpdocumentor-signature__name">creationFraisForfait</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null</span></code>
 
     
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-signature__argument__name">$pdo</span>
-                : <span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr></span>
+                <span class="phpdocumentor-argument-list__argument__name">$pdo</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\PDO">PDO</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>instance de la classe PDO utilisée pour se connecter</p>
@@ -834,16 +878,17 @@ date passée en paramètre</dd>
 
     
 
+            <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-    <span class="phpdocumentor-signature__response_type">null</span>
-            &mdash;
-        
-    
+        <span class="phpdocumentor-signature__response_type">null</span>
+            </section>
+
 </article>
                     <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_getDesFraisHorsForfait">
         getDesFraisHorsForfait()
         <a href="namespaces/default.html#function_getDesFraisHorsForfait" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="bin/gendatas/fonctions.php"><a href="files/bin-gendatas-fonctions.html"><abbr title="bin/gendatas/fonctions.php">fonctions.php</abbr></a></abbr>
@@ -855,6 +900,7 @@ date passée en paramètre</dd>
         <p class="phpdocumentor-summary">Fonction qui retourne des exmples de frais hors forfait pour de la génération
 aléatoire</p>
 
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
                     <span class="phpdocumentor-signature__name">getDesFraisHorsForfait</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
@@ -863,18 +909,21 @@ aléatoire</p>
     
     
 
+            <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-    <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
-            &mdash;
-            <section class="phpdocumentor-description"><p>d'exemples de frais hors forfait</p>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>d'exemples de frais hors forfait</p>
 </section>
 
-    
+            </section>
+
 </article>
                     <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_updateMdpVisiteur">
         updateMdpVisiteur()
         <a href="namespaces/default.html#function_updateMdpVisiteur" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="bin/gendatas/fonctions.php"><a href="files/bin-gendatas-fonctions.html"><abbr title="bin/gendatas/fonctions.php">fonctions.php</abbr></a></abbr>
@@ -886,16 +935,17 @@ aléatoire</p>
         <p class="phpdocumentor-summary">Fonction qui met à jour les mots de passe des visisteurs avec des mots de
 pass aléatoire</p>
 
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">updateMdpVisiteur</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null</span></code>
+                    <span class="phpdocumentor-signature__name">updateMdpVisiteur</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null</span></code>
 
     
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-signature__argument__name">$pdo</span>
-                : <span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr></span>
+                <span class="phpdocumentor-argument-list__argument__name">$pdo</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\PDO">PDO</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>instance de la classe PDO utilisée pour se connecter</p>
@@ -906,16 +956,17 @@ pass aléatoire</p>
 
     
 
+            <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-    <span class="phpdocumentor-signature__response_type">null</span>
-            &mdash;
-        
-    
+        <span class="phpdocumentor-signature__response_type">null</span>
+            </section>
+
 </article>
                     <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_creationFraisHorsForfait">
         creationFraisHorsForfait()
         <a href="namespaces/default.html#function_creationFraisHorsForfait" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="bin/gendatas/fonctions.php"><a href="files/bin-gendatas-fonctions.html"><abbr title="bin/gendatas/fonctions.php">fonctions.php</abbr></a></abbr>
@@ -926,16 +977,17 @@ pass aléatoire</p>
 
         <p class="phpdocumentor-summary">Fonction qui crée des lignes de frais hors forfait (via des INSERT SQL)</p>
 
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">creationFraisHorsForfait</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null</span></code>
+                    <span class="phpdocumentor-signature__name">creationFraisHorsForfait</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null</span></code>
 
     
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-signature__argument__name">$pdo</span>
-                : <span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr></span>
+                <span class="phpdocumentor-argument-list__argument__name">$pdo</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\PDO">PDO</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>instance de la classe PDO utilisée pour se connecter</p>
@@ -946,16 +998,17 @@ pass aléatoire</p>
 
     
 
+            <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-    <span class="phpdocumentor-signature__response_type">null</span>
-            &mdash;
-        
-    
+        <span class="phpdocumentor-signature__response_type">null</span>
+            </section>
+
 </article>
                     <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_getMois">
         getMois()
         <a href="namespaces/default.html#function_getMois" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="bin/gendatas/fonctions.php"><a href="files/bin-gendatas-fonctions.html"><abbr title="bin/gendatas/fonctions.php">fonctions.php</abbr></a></abbr>
@@ -967,16 +1020,17 @@ pass aléatoire</p>
         <p class="phpdocumentor-summary">Fonction qui retourne le mois (au format ID GSB : aaaamm) à partir d&#039;une
 date passée en paramètre</p>
 
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">getMois</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$date</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+                    <span class="phpdocumentor-signature__name">getMois</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$date</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
     
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-signature__argument__name">$date</span>
-                : <span class="phpdocumentor-signature__argument__return-type">string</span>
+                <span class="phpdocumentor-argument-list__argument__name">$date</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>Date à utiliser pour extraire le mois</p>
@@ -987,18 +1041,21 @@ date passée en paramètre</p>
 
     
 
+            <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-    <span class="phpdocumentor-signature__response_type">string</span>
-            &mdash;
-            <section class="phpdocumentor-description"><p>avec le mois au format aaaamm</p>
+        <span class="phpdocumentor-signature__response_type">string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>avec le mois au format aaaamm</p>
 </section>
 
-    
+            </section>
+
 </article>
                     <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_majFicheFrais">
         majFicheFrais()
         <a href="namespaces/default.html#function_majFicheFrais" class="headerlink"><i class="fas fa-link"></i></a>
+
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="bin/gendatas/fonctions.php"><a href="files/bin-gendatas-fonctions.html"><abbr title="bin/gendatas/fonctions.php">fonctions.php</abbr></a></abbr>
@@ -1009,16 +1066,17 @@ date passée en paramètre</p>
 
         <p class="phpdocumentor-summary">Fonction qui met à jour les montants des fiches de frais (via des UPDATE SQL)</p>
 
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility"></span>
-                    <span class="phpdocumentor-signature__name">majFicheFrais</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null</span></code>
+                    <span class="phpdocumentor-signature__name">majFicheFrais</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\PDO">PDO</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null</span></code>
 
     
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-signature__argument__name">$pdo</span>
-                : <span class="phpdocumentor-signature__argument__return-type"><abbr title="\PDO">PDO</abbr></span>
+                <span class="phpdocumentor-argument-list__argument__name">$pdo</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\PDO">PDO</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>instance de la classe PDO utilisée pour se connecter</p>
@@ -1029,16 +1087,140 @@ date passée en paramètre</p>
 
     
 
+            <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-    <span class="phpdocumentor-signature__response_type">null</span>
-            &mdash;
-        
+        <span class="phpdocumentor-signature__response_type">null</span>
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_getLesVisiteur">
+        getLesVisiteur()
+        <a href="namespaces/default.html#function_getLesVisiteur" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="resources/Outils/hash.php"><a href="files/resources-outils-hash.html"><abbr title="resources/Outils/hash.php">hash.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">2</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">getLesVisiteur</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$pdo</span>
+                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+    
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_getLescomptable">
+        getLescomptable()
+        <a href="namespaces/default.html#function_getLescomptable" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="resources/Outils/hashC.php"><a href="files/resources-outils-hashc.html"><abbr title="resources/Outils/hashC.php">hashC.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">2</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">getLescomptable</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pdo</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$pdo</span>
+                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
     
 </article>
             </section>
 
+        
     </article>
-                <section data-search-results class="phpdocumentor-search-results phpdocumentor-search-results--hidden">
+                                </section>
+                <section class="phpdocumentor-on-this-page__sidebar">
+                            
+    <section class="phpdocumentor-on-this-page__content">
+        <strong class="phpdocumentor-on-this-page__title">On this page</strong>
+
+        <ul class="phpdocumentor-list -clean">
+            <li class="phpdocumentor-on-this-page-section__title">Table Of Contents</li>
+            <li>
+                <ul class="phpdocumentor-list -clean">
+                                                                                                                                                                <li><a href="namespaces/default.html#toc-constants">Constants</a></li>
+                                                            <li><a href="namespaces/default.html#toc-functions">Functions</a></li>
+                                    </ul>
+            </li>
+
+                            <li class="phpdocumentor-on-this-page-section__title">Constants</li>
+                <li>
+                    <ul class="phpdocumentor-list -clean">
+                                                    <li class=""><a href="namespaces/default.html#constant_DB_DSN">DB_DSN</a></li>
+                                                    <li class=""><a href="namespaces/default.html#constant_DB_NAME">DB_NAME</a></li>
+                                                    <li class=""><a href="namespaces/default.html#constant_DB_PWD">DB_PWD</a></li>
+                                                    <li class=""><a href="namespaces/default.html#constant_DB_URL">DB_URL</a></li>
+                                                    <li class=""><a href="namespaces/default.html#constant_DB_USER">DB_USER</a></li>
+                                                    <li class=""><a href="namespaces/default.html#constant_PATH_CTRLS">PATH_CTRLS</a></li>
+                                                    <li class=""><a href="namespaces/default.html#constant_PATH_VIEWS">PATH_VIEWS</a></li>
+                                            </ul>
+                </li>
+            
+                            <li class="phpdocumentor-on-this-page-section__title">Functions</li>
+                <li>
+                    <ul class="phpdocumentor-list -clean">
+                                                    <li class=""><a href="namespaces/default.html#function_creationFichesFrais">creationFichesFrais()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_creationFraisForfait">creationFraisForfait()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_creationFraisHorsForfait">creationFraisHorsForfait()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_getDesFraisHorsForfait">getDesFraisHorsForfait()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_getLescomptable">getLescomptable()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_getLesFichesFrais">getLesFichesFrais()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_getLesIdFraisForfait">getLesIdFraisForfait()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_getLesVisiteur">getLesVisiteur()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_getLesVisiteurs">getLesVisiteurs()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_getMois">getMois()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_getMoisPrecedent">getMoisPrecedent()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_getMoisSuivant">getMoisSuivant()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_getNbTable">getNbTable()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_majFicheFrais">majFicheFrais()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_updateMdpVisiteur">updateMdpVisiteur()</a></li>
+                                            </ul>
+                </li>
+                    </ul>
+    </section>
+
+                </section>
+                            </div>
+            <section data-search-results class="phpdocumentor-search-results phpdocumentor-search-results--hidden">
     <section class="phpdocumentor-search-results__dialog">
         <header class="phpdocumentor-search-results__header">
             <h2 class="phpdocumentor-search-results__title">Search results</h2>
@@ -1049,7 +1231,6 @@ date passée en paramètre</p>
         </section>
     </section>
 </section>
-            </div>
         </div>
         <a href="namespaces/default.html#top" class="phpdocumentor-back-to-top"><i class="fas fa-chevron-circle-up"></i></a>
 

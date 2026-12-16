@@ -17,6 +17,12 @@
 
 namespace Outils;
 
+/**
+ * Classe abstraite regroupant les fonctions utilitaires métier et de session de GSB.
+ *
+ * @category PPE
+ * @package  GSB
+ */
 abstract class Utilitaires
 {
     /**
